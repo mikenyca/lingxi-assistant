@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+edge-tts
+python-multipart
+bcrypt
+cryptography
+PyJWT
+ultralytics>=8.0.0
+opencv-python-headless>=4.8.0
+openclaw-sdk

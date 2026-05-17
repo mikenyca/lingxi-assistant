@@ -1,0 +1,2914 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>灵犀助手</title>
+    <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+
+    <div id="mask">
+        <div id="auth-panel">
+            <h1 id="auth-title">灵犀助手</h1>
+            <p id="auth-subtitle">登录入口</p>
+            <p id="auth-status"></p>
+            <div id="auth-home-view" class="auth-view">
+                <p class="auth-copy">选择进入方式</p>
+                <div class="auth-actions-column">
+                    <button id="guest-enter-btn" class="auth-btn primary" type="button">游客模式</button>
+                    <button id="show-login-btn" class="auth-btn" type="button">手机号登录</button>
+                    <button id="show-register-btn" class="auth-btn" type="button">注册账号</button>
+                </div>
+                <p class="auth-note">忘记密码可短信重置</p>
+            </div>
+            <div id="auth-login-view" class="auth-view hidden">
+                <div class="auth-field">
+                    <label for="login-phone">手机号</label>
+                    <input id="login-phone" class="auth-input" type="tel" maxlength="11" placeholder="请输入大陆 11 位手机号">
+                    <div id="login-phone-error" class="field-error"></div>
+                </div>
+                <div class="auth-field">
+                    <label for="login-password">密码</label>
+                    <input id="login-password" class="auth-input" type="password" maxlength="20" placeholder="请输入密码">
+                    <div id="login-password-error" class="field-error"></div>
+                </div>
+                <div class="auth-secondary-row">
+                    <button id="login-submit-btn" class="auth-btn primary" type="button">登录</button>
+                    <button id="show-reset-btn" class="auth-btn" type="button">找回密码</button>
+                    <button id="back-home-from-login-btn" class="auth-btn" type="button">返回</button>
+                </div>
+            </div>
+            <div id="auth-register-view" class="auth-view hidden">
+                <div class="auth-grid">
+                    <div class="auth-field">
+                        <label for="register-name">姓名</label>
+                        <input id="register-name" class="auth-input" type="text" maxlength="20" placeholder="2-20 个汉字或字母">
+                        <div id="register-name-error" class="field-error"></div>
+                    </div>
+                    <div class="auth-field">
+                        <label for="register-age">年龄</label>
+                        <input id="register-age" class="auth-input" type="number" min="1" max="120" placeholder="1-120">
+                        <div id="register-age-error" class="field-error"></div>
+                    </div>
+                </div>
+                <div class="auth-field">
+                    <label for="register-id-card">身份证号（可选，用于年龄交叉校验）</label>
+                    <input id="register-id-card" class="auth-input" type="text" maxlength="18" placeholder="18 位身份证号">
+                    <div id="register-id-card-error" class="field-error"></div>
+                </div>
+                <div class="auth-field">
+                    <label for="register-visual-type">视觉障碍类型</label>
+                    <select id="register-visual-type" class="auth-select">
+                        <option value="">请选择</option>
+                        <option value="全盲">全盲</option>
+                        <option value="低视力">低视力</option>
+                        <option value="色盲">色盲</option>
+                        <option value="其他">其他</option>
+                    </select>
+                    <div id="register-visual-type-error" class="field-error"></div>
+                </div>
+                <div class="auth-field">
+                    <label for="register-visual-custom">其他类型说明</label>
+                    <input id="register-visual-custom" class="auth-input" type="text" maxlength="40" placeholder="选择“其他”时必须填写">
+                    <div id="register-visual-custom-error" class="field-error"></div>
+                </div>
+                <div class="auth-field">
+                    <label>性别</label>
+                    <div class="auth-radio-group">
+                        <label><input type="radio" name="register-gender" value="男">男</label>
+                        <label><input type="radio" name="register-gender" value="女">女</label>
+                        <label><input type="radio" name="register-gender" value="不愿透露">不愿透露</label>
+                    </div>
+                    <div id="register-gender-error" class="field-error"></div>
+                </div>
+                <div class="auth-field">
+                    <label for="register-phone">手机号</label>
+                    <div class="auth-inline">
+                        <input id="register-phone" class="auth-input" type="tel" maxlength="11" placeholder="11 位手机号">
+                        <button id="register-send-code-btn" class="auth-mini-btn" type="button">发送验证码</button>
+                    </div>
+                    <div id="register-phone-error" class="field-error"></div>
+                </div>
+                <div class="auth-field">
+                    <label for="register-code">短信验证码</label>
+                    <input id="register-code" class="auth-input" type="text" maxlength="6" placeholder="请输入 6 位验证码">
+                    <div id="register-code-error" class="field-error"></div>
+                    <div id="register-code-hint" class="field-hint"></div>
+                </div>
+                <div class="auth-field">
+                    <label for="register-password">密码</label>
+                    <input id="register-password" class="auth-input" type="password" maxlength="20" placeholder="8-20 位，必须包含大小写字母和数字">
+                    <div id="register-password-error" class="field-error"></div>
+                    <div id="register-password-strength" class="field-hint"></div>
+                </div>
+                <div class="auth-secondary-row">
+                    <button id="register-submit-btn" class="auth-btn primary" type="button">注册并登录</button>
+                    <button id="back-home-from-register-btn" class="auth-btn" type="button">返回</button>
+                </div>
+            </div>
+            <div id="auth-reset-view" class="auth-view hidden">
+                <div class="auth-field">
+                    <label for="reset-phone">手机号</label>
+                    <div class="auth-inline">
+                        <input id="reset-phone" class="auth-input" type="tel" maxlength="11" placeholder="请输入手机号">
+                        <button id="reset-send-code-btn" class="auth-mini-btn" type="button">发送验证码</button>
+                    </div>
+                    <div id="reset-phone-error" class="field-error"></div>
+                </div>
+                <div class="auth-field">
+                    <label for="reset-code">短信验证码</label>
+                    <input id="reset-code" class="auth-input" type="text" maxlength="6" placeholder="请输入 6 位验证码">
+                    <div id="reset-code-error" class="field-error"></div>
+                    <div id="reset-code-hint" class="field-hint"></div>
+                </div>
+                <div class="auth-field">
+                    <label for="reset-password">新密码</label>
+                    <input id="reset-password" class="auth-input" type="password" maxlength="20" placeholder="请输入新密码">
+                    <div id="reset-password-error" class="field-error"></div>
+                    <div id="reset-password-strength" class="field-hint"></div>
+                </div>
+                <div class="auth-secondary-row">
+                    <button id="reset-submit-btn" class="auth-btn primary" type="button">重置密码并登录</button>
+                    <button id="back-home-from-reset-btn" class="auth-btn" type="button">返回</button>
+                </div>
+            </div>
+            <div id="auth-entry-bar">
+                <button id="enter-btn" class="auth-btn primary" type="button" disabled>进入系统</button>
+                <button id="auth-logout-btn" class="auth-btn" type="button">退出当前身份</button>
+            </div>
+        </div>
+    </div>
+
+    <video id="video-feed" autoplay playsinline muted></video>
+    <div class="app-backdrop"></div>
+    <canvas id="snapshot-canvas"></canvas>
+    <div id="orb"></div>
+    <header id="topbar">
+        <div class="brand-block">
+            <div class="panel-eyebrow">灵犀</div>
+            <div class="brand-title">灵犀助手</div>
+            <div class="brand-subtitle">安全出行</div>
+        </div>
+        <div class="topbar-right">
+            <div id="mode-indicator" class="mode-indicator normal">
+                <span class="mode-indicator-label">当前模式</span>
+                <span id="status-mode" class="mode-indicator-value">普通模式</span>
+            </div>
+            <div class="status-grid">
+                <div class="status-pill"><span class="status-label">身份状态</span><span id="status-auth" class="status-value">未登录</span></div>
+                <div class="status-pill"><span class="status-label">语音引擎</span><span id="status-voice" class="status-value">待启动</span></div>
+                <div class="status-pill"><span class="status-label">定位状态</span><span id="status-location" class="status-value">未获取</span></div>
+                <div class="status-pill"><span class="status-label">导航状态</span><span id="status-navigation" class="status-value">空闲</span></div>
+            </div>
+        </div>
+    </header>
+    <aside id="route-nav-card" aria-live="polite">
+        <div class="route-nav-head">
+            <div>
+                <div id="route-nav-label" class="route-nav-label">步行导航</div>
+                <div id="route-nav-state" class="route-nav-state">未开启</div>
+            </div>
+            <button id="route-nav-close-btn" class="route-nav-close-btn" type="button" aria-label="关闭出行导航">关闭</button>
+        </div>
+        <div id="route-nav-destination" class="route-nav-destination">请先开启出行导航</div>
+        <div class="route-nav-guidance">
+            <div id="route-nav-turn" class="route-nav-turn straight" aria-hidden="true"></div>
+            <div class="route-nav-guidance-copy">
+                <div id="route-nav-road" class="route-nav-road">等待路线</div>
+                <div id="route-nav-banner" class="route-nav-banner">导航待命</div>
+            </div>
+        </div>
+        <div id="route-nav-map-shell" class="route-nav-map-shell">
+            <canvas id="route-nav-map" width="328" height="168"></canvas>
+            <div id="route-nav-map-empty" class="route-nav-map-empty">等待路线</div>
+        </div>
+        <div class="route-nav-metrics">
+            <div class="route-nav-metric"><span id="route-nav-distance-label" class="route-nav-metric-label">距离</span><span id="route-nav-distance" class="route-nav-metric-value">--</span></div>
+            <div class="route-nav-metric"><span id="route-nav-duration-label" class="route-nav-metric-label">时间</span><span id="route-nav-duration" class="route-nav-metric-value">--</span></div>
+            <div class="route-nav-metric"><span id="route-nav-progress-label" class="route-nav-metric-label">进度</span><span id="route-nav-progress" class="route-nav-metric-value">待命</span></div>
+        </div>
+        <div id="route-nav-instruction" class="route-nav-instruction">开启后请直接说出终点。</div>
+        <div id="route-nav-meta" class="route-nav-meta">语音输入终点后开始步行导航，并自动叠加避障提醒。</div>
+    </aside>
+    <aside id="conversation-panel" aria-live="polite">
+        <div class="conversation-head">
+            <div>
+                <div class="conversation-label">语音交互记录</div>
+                <div class="conversation-title">实时记录你的话和系统播报</div>
+            </div>
+            <div class="conversation-meta">无需按钮，直接说话</div>
+        </div>
+        <div id="hud-chat"></div>
+    </aside>
+    <div id="user-avatar-host" aria-hidden="true">
+        <button id="user-avatar-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="用户菜单">
+            <img id="user-avatar-image" class="hidden" alt="用户头像">
+            <div id="user-avatar-fallback">灵</div>
+        </button>
+        <div id="user-avatar-menu" role="menu">
+            <button id="avatar-profile-btn" class="avatar-menu-item" type="button" role="menuitem">修改资料</button>
+            <button id="avatar-logout-btn" class="avatar-menu-item" type="button" role="menuitem">退出登录</button>
+        </div>
+    </div>
+    <div id="profile-view">
+        <div id="profile-card">
+            <h2 id="profile-title">修改资料</h2>
+            <p id="profile-status"></p>
+            <div class="auth-field">
+                <label for="profile-nickname">昵称</label>
+                <input id="profile-nickname" class="auth-input" type="text" maxlength="20" placeholder="请输入昵称">
+                <div id="profile-nickname-error" class="field-error"></div>
+            </div>
+            <div class="auth-field">
+                <label for="profile-email">邮箱</label>
+                <input id="profile-email" class="auth-input" type="email" maxlength="60" placeholder="请输入邮箱">
+                <div id="profile-email-error" class="field-error"></div>
+            </div>
+            <div class="auth-field">
+                <label for="profile-phone">手机号</label>
+                <input id="profile-phone" class="auth-input" type="tel" maxlength="11" placeholder="请输入手机号">
+                <div id="profile-phone-error" class="field-error"></div>
+            </div>
+            <div class="auth-field">
+                <label for="profile-avatar-url">头像地址</label>
+                <input id="profile-avatar-url" class="auth-input" type="url" maxlength="300" placeholder="请输入头像 CDN 地址">
+                <div id="profile-avatar-url-error" class="field-error"></div>
+            </div>
+            <div class="profile-actions">
+                <button id="profile-save-btn" class="auth-btn primary" type="button">保存资料</button>
+                <button id="profile-close-btn" class="auth-btn" type="button">关闭</button>
+            </div>
+        </div>
+    </div>
+    <audio id="tts-audio" crossorigin="anonymous"></audio>
+
+    <script>
+        const hud = document.getElementById('hud-chat');
+        const audio = document.getElementById('tts-audio');
+        const video = document.getElementById('video-feed');
+        const canvas = document.getElementById('snapshot-canvas');
+        const mask = document.getElementById('mask');
+        const authStatus = document.getElementById('auth-status');
+        const authHomeView = document.getElementById('auth-home-view');
+        const authLoginView = document.getElementById('auth-login-view');
+        const authRegisterView = document.getElementById('auth-register-view');
+        const authResetView = document.getElementById('auth-reset-view');
+        const guestEnterBtn = document.getElementById('guest-enter-btn');
+        const showLoginBtn = document.getElementById('show-login-btn');
+        const showRegisterBtn = document.getElementById('show-register-btn');
+        const loginPhoneInput = document.getElementById('login-phone');
+        const loginPasswordInput = document.getElementById('login-password');
+        const loginSubmitBtn = document.getElementById('login-submit-btn');
+        const showResetBtn = document.getElementById('show-reset-btn');
+        const backHomeFromLoginBtn = document.getElementById('back-home-from-login-btn');
+        const registerNameInput = document.getElementById('register-name');
+        const registerAgeInput = document.getElementById('register-age');
+        const registerIdCardInput = document.getElementById('register-id-card');
+        const registerVisualTypeSelect = document.getElementById('register-visual-type');
+        const registerVisualCustomInput = document.getElementById('register-visual-custom');
+        const registerPhoneInput = document.getElementById('register-phone');
+        const registerCodeInput = document.getElementById('register-code');
+        const registerPasswordInput = document.getElementById('register-password');
+        const registerSendCodeBtn = document.getElementById('register-send-code-btn');
+        const registerSubmitBtn = document.getElementById('register-submit-btn');
+        const backHomeFromRegisterBtn = document.getElementById('back-home-from-register-btn');
+        const resetPhoneInput = document.getElementById('reset-phone');
+        const resetCodeInput = document.getElementById('reset-code');
+        const resetPasswordInput = document.getElementById('reset-password');
+        const resetSendCodeBtn = document.getElementById('reset-send-code-btn');
+        const resetSubmitBtn = document.getElementById('reset-submit-btn');
+        const backHomeFromResetBtn = document.getElementById('back-home-from-reset-btn');
+        const authLogoutBtn = document.getElementById('auth-logout-btn');
+        const userAvatarHost = document.getElementById('user-avatar-host');
+        const userAvatarTrigger = document.getElementById('user-avatar-trigger');
+        const userAvatarImage = document.getElementById('user-avatar-image');
+        const userAvatarFallback = document.getElementById('user-avatar-fallback');
+        const userAvatarMenu = document.getElementById('user-avatar-menu');
+        const avatarProfileBtn = document.getElementById('avatar-profile-btn');
+        const avatarLogoutBtn = document.getElementById('avatar-logout-btn');
+        const profileView = document.getElementById('profile-view');
+        const profileStatus = document.getElementById('profile-status');
+        const profileNicknameInput = document.getElementById('profile-nickname');
+        const profileEmailInput = document.getElementById('profile-email');
+        const profilePhoneInput = document.getElementById('profile-phone');
+        const profileAvatarUrlInput = document.getElementById('profile-avatar-url');
+        const profileSaveBtn = document.getElementById('profile-save-btn');
+        const profileCloseBtn = document.getElementById('profile-close-btn');
+        const enterBtn = document.getElementById('enter-btn');
+        const statusAuth = document.getElementById('status-auth');
+        const statusVoice = document.getElementById('status-voice');
+        const statusLocation = document.getElementById('status-location');
+        const statusNavigation = document.getElementById('status-navigation');
+        const statusMode = document.getElementById('status-mode');
+        const modeIndicator = document.getElementById('mode-indicator');
+        const routeNavCard = document.getElementById('route-nav-card');
+        const routeNavLabel = document.getElementById('route-nav-label');
+        const routeNavState = document.getElementById('route-nav-state');
+        const routeNavDestination = document.getElementById('route-nav-destination');
+        const routeNavTurn = document.getElementById('route-nav-turn');
+        const routeNavRoad = document.getElementById('route-nav-road');
+        const routeNavBanner = document.getElementById('route-nav-banner');
+        const routeNavMap = document.getElementById('route-nav-map');
+        const routeNavMapEmpty = document.getElementById('route-nav-map-empty');
+        const routeNavDistance = document.getElementById('route-nav-distance');
+        const routeNavDistanceLabel = document.getElementById('route-nav-distance-label');
+        const routeNavDuration = document.getElementById('route-nav-duration');
+        const routeNavDurationLabel = document.getElementById('route-nav-duration-label');
+        const routeNavProgress = document.getElementById('route-nav-progress');
+        const routeNavProgressLabel = document.getElementById('route-nav-progress-label');
+        const routeNavInstruction = document.getElementById('route-nav-instruction');
+        const routeNavMeta = document.getElementById('route-nav-meta');
+        const routeNavCloseBtn = document.getElementById('route-nav-close-btn');
+        const BACKEND = /^https?:/i.test(window.location.origin || "") ? window.location.origin : "http://localhost:8080";
+        const SESSION_ID_KEY = "lingxi_session_id";
+        const AUTH_TOKEN_KEY = "lingxi_auth_token";
+        const AUTH_ROLE_KEY = "lingxi_auth_role";
+        const GUEST_SESSION_KEY = "lingxi_guest_session_id";
+        const TIMEOUT_BRAIN_MS = 60000;
+        const TIMEOUT_EYE_MS = 60000;
+        const TRAFFIC_MONITOR_INTERVAL_MS = 350;
+        const TRAFFIC_MONITOR_RETRY_MS = 500;
+        const NAVIGATION_TICK_INTERVAL_MS = 2200;
+        const SNAPSHOT_MAX_WIDTH = 640;
+        const SNAPSHOT_JPEG_QUALITY = 0.68;
+        const REPEATED_ALERT_INTERVAL_MS = 2600;
+        const MOBILE_BACKEND_ASR_CHUNK_MS = 3400;
+        const DESKTOP_BACKEND_ASR_CHUNK_MS = 2400;
+
+        const sessionId = (() => {
+            try {
+                let v = localStorage.getItem(SESSION_ID_KEY);
+                if (!v) {
+                    v = "s_" + Math.random().toString(16).slice(2) + Date.now().toString(16);
+                    localStorage.setItem(SESSION_ID_KEY, v);
+                }
+                return v;
+            } catch (e) {
+                return "s_" + Math.random().toString(16).slice(2) + Date.now().toString(16);
+            }
+        })();
+
+        let currentLang = "zh-CN";
+        let lastGeo = { lat: null, lon: null };
+        let geoWatchId = null;
+        let authToken = "";
+        let authRole = "";
+        let currentUser = null;
+        let authReady = false;
+        let booted = false;
+        let authBusy = false;
+        let recognition = null;
+        let asrWanted = false;
+        let asrActive = false;
+        let asrRestartTimer = null;
+        let asrSubmitTimer = null;
+        let asrFinalBuffer = "";
+        let asrInterim = "";
+        let asrMode = "unknown";
+        let asrInitialized = false;
+        let asrBackendLoopActive = false;
+        let asrBackendStream = null;
+        let runtimeAccessReady = false;
+        let runtimeAccessPromise = null;
+        let permissionNoticeCache = {};
+        let permissionState = {
+            location: "unknown",
+            audio: "unknown",
+            video: "unknown"
+        };
+        let userBubble = null;
+
+        let speaking = false;
+        let speakQueue = Promise.resolve();
+        let currentSpeechResolver = null;
+
+        let inFlight = false;
+        let inFlightController = null;
+        let navMonitorTimer = null;
+        let navMonitorBusy = false;
+        let routeModeState = {
+            enabled: false,
+            modeKind: "",
+            awaitingDestination: false,
+            awaitingOrigin: false,
+            destination: "",
+            instruction: "",
+            statusText: "",
+            distanceText: "--",
+            durationText: "--",
+            progressText: "待命",
+            routePoints: [],
+            originPoint: null,
+            destinationPoint: null,
+            currentRoad: "",
+            turnHint: "straight",
+            bannerText: "导航待命",
+            replanning: false
+        };
+        let navigationState = {
+            active: false,
+            destination: "",
+            modeText: "",
+            modeKind: "",
+            lastAlert: "",
+            lastAlertAt: 0,
+            lastNavPrompt: "",
+            lastNavTickAt: 0,
+            visionMode: false,
+            integratedNavigation: false,
+            explorationMode: false,
+            explorationGoal: "",
+            lastExplorePrompt: "",
+            lastExploreAt: 0
+        };
+        let deviceSensorState = {
+            permissionState: "unknown",
+            orientationSupported: false,
+            motionSupported: false,
+            listenersReady: false,
+            heading: null,
+            pitch: null,
+            lastOrientationAt: 0,
+            stepCount: 0,
+            lastMotionAt: 0,
+            lastStepAt: 0,
+            lastMagnitudeDelta: 0
+        };
+
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        function isMobileClient() {
+            return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "");
+        }
+
+        function isTouchDevice() {
+            if (isMobileClient()) return true;
+            if (navigator.maxTouchPoints && Number(navigator.maxTouchPoints) > 0) return true;
+            try {
+                return !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function shouldPreferBackendAsr() {
+            return isTouchDevice() && !!window.MediaRecorder && !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+        }
+
+        function getBackendAsrChunkMs() {
+            return isTouchDevice() ? MOBILE_BACKEND_ASR_CHUNK_MS : DESKTOP_BACKEND_ASR_CHUNK_MS;
+        }
+
+        function getSnapshotOptions() {
+            if (isMobileClient()) {
+                return { width: 480, quality: 0.58 };
+            }
+            return { width: SNAPSHOT_MAX_WIDTH, quality: SNAPSHOT_JPEG_QUALITY };
+        }
+
+        function rememberPermissionNotice(key, message) {
+            const normalized = normalizeText(message);
+            if (!normalized) return;
+            if (permissionNoticeCache[key] === normalized) return;
+            permissionNoticeCache[key] = normalized;
+            addBubble("ai", normalized);
+        }
+
+        function describeGeoError(error) {
+            const code = error && Number(error.code);
+            if (code === 1) return "定位权限未开启，请在手机浏览器的站点权限里允许定位。";
+            if (code === 2) return "当前位置暂时获取失败，请检查手机定位服务是否开启。";
+            if (code === 3) return "定位请求超时了，请保持网络和定位服务开启后再试。";
+            return "定位暂时不可用，请检查浏览器定位权限和手机系统定位开关。";
+        }
+
+        function describeMediaError(scope, error) {
+            const name = String(error && error.name ? error.name : "");
+            if (name === "NotAllowedError" || name === "SecurityError") {
+                if (scope === "audio") return "麦克风权限未开启，请在浏览器站点权限里允许麦克风。";
+                if (scope === "video") return "摄像头权限未开启，请在浏览器站点权限里允许摄像头。";
+                return "摄像头或麦克风权限未开启，请在浏览器站点权限里允许。";
+            }
+            if (name === "NotFoundError" || name === "DevicesNotFoundError") {
+                if (scope === "audio") return "没有检测到可用麦克风，请检查手机麦克风是否被系统禁用。";
+                if (scope === "video") return "没有检测到可用摄像头，请检查设备摄像头是否可用。";
+            }
+            if (name === "NotReadableError" || name === "TrackStartError") {
+                return "摄像头或麦克风当前被其他应用占用，请关闭其他录音或拍摄应用后再试。";
+            }
+            return scope === "audio"
+                ? "麦克风初始化失败，请检查浏览器权限后重试。"
+                : "摄像头或麦克风初始化失败，请检查浏览器权限后重试。";
+        }
+
+        function selectRecorderMimeType() {
+            const candidates = [
+                "audio/webm;codecs=opus",
+                "audio/webm",
+                "audio/mp4",
+                "audio/ogg;codecs=opus"
+            ];
+            if (!window.MediaRecorder || typeof MediaRecorder.isTypeSupported !== "function") return "";
+            for (const candidate of candidates) {
+                if (MediaRecorder.isTypeSupported(candidate)) return candidate;
+            }
+            return "";
+        }
+
+        function normalizeAngle(value) {
+            const n = Number(value);
+            if (!Number.isFinite(n)) return null;
+            let angle = n % 360;
+            if (angle < 0) angle += 360;
+            return angle;
+        }
+
+        function angleDelta(fromAngle, toAngle) {
+            const from = normalizeAngle(fromAngle);
+            const to = normalizeAngle(toAngle);
+            if (from == null || to == null) return null;
+            let delta = to - from;
+            if (delta > 180) delta -= 360;
+            if (delta < -180) delta += 360;
+            return delta;
+        }
+
+        function captureDeviceSnapshot() {
+            return {
+                heading: Number.isFinite(Number(deviceSensorState.heading)) ? Number(deviceSensorState.heading) : null,
+                pitch: Number.isFinite(Number(deviceSensorState.pitch)) ? Number(deviceSensorState.pitch) : null,
+                stepCount: Number(deviceSensorState.stepCount || 0),
+                permissionState: deviceSensorState.permissionState || "unknown",
+                orientationSupported: !!deviceSensorState.orientationSupported,
+                motionSupported: !!deviceSensorState.motionSupported
+            };
+        }
+
+        function handleDeviceOrientation(event) {
+            if (!event) return;
+            let heading = null;
+            if (Number.isFinite(Number(event.webkitCompassHeading))) {
+                heading = 360 - Number(event.webkitCompassHeading);
+            } else if (Number.isFinite(Number(event.alpha))) {
+                heading = Number(event.alpha);
+            }
+            const pitch = Number(event.beta);
+            const normalizedHeading = normalizeAngle(heading);
+            if (normalizedHeading != null) deviceSensorState.heading = normalizedHeading;
+            if (Number.isFinite(pitch)) deviceSensorState.pitch = pitch;
+            deviceSensorState.lastOrientationAt = Date.now();
+        }
+
+        function handleDeviceMotion(event) {
+            if (!event) return;
+            const acc = event.accelerationIncludingGravity || event.acceleration;
+            if (!acc) return;
+            const x = Number(acc.x || 0);
+            const y = Number(acc.y || 0);
+            const z = Number(acc.z || 0);
+            const magnitude = Math.sqrt(x * x + y * y + z * z);
+            const baseline = event.accelerationIncludingGravity ? 9.81 : 0;
+            const delta = Math.abs(magnitude - baseline);
+            const now = Date.now();
+            deviceSensorState.lastMotionAt = now;
+            deviceSensorState.lastMagnitudeDelta = delta;
+            if (delta >= 1.15 && now - Number(deviceSensorState.lastStepAt || 0) >= 380) {
+                deviceSensorState.stepCount = Number(deviceSensorState.stepCount || 0) + 1;
+                deviceSensorState.lastStepAt = now;
+            }
+        }
+
+        function installDeviceSensorListeners() {
+            if (deviceSensorState.listenersReady) return;
+            if ("DeviceOrientationEvent" in window) {
+                window.addEventListener("deviceorientation", handleDeviceOrientation, true);
+                deviceSensorState.orientationSupported = true;
+            }
+            if ("DeviceMotionEvent" in window) {
+                window.addEventListener("devicemotion", handleDeviceMotion, true);
+                deviceSensorState.motionSupported = true;
+            }
+            deviceSensorState.listenersReady = true;
+        }
+
+        async function ensureDeviceSensorAccess() {
+            let granted = false;
+            let denied = false;
+            try {
+                if ("DeviceOrientationEvent" in window && typeof DeviceOrientationEvent.requestPermission === "function") {
+                    const state = await DeviceOrientationEvent.requestPermission();
+                    granted = granted || state === "granted";
+                    denied = denied || state === "denied";
+                }
+            } catch (e) {}
+            try {
+                if ("DeviceMotionEvent" in window && typeof DeviceMotionEvent.requestPermission === "function") {
+                    const state = await DeviceMotionEvent.requestPermission();
+                    granted = granted || state === "granted";
+                    denied = denied || state === "denied";
+                }
+            } catch (e) {}
+            if (!("DeviceOrientationEvent" in window) && !("DeviceMotionEvent" in window)) {
+                deviceSensorState.permissionState = "unsupported";
+                return captureDeviceSnapshot();
+            }
+            if (granted || (!denied && !deviceSensorState.listenersReady)) {
+                installDeviceSensorListeners();
+                deviceSensorState.permissionState = "granted";
+            } else if (denied) {
+                deviceSensorState.permissionState = "denied";
+            } else {
+                installDeviceSensorListeners();
+                if (deviceSensorState.permissionState === "unknown") deviceSensorState.permissionState = "granted";
+            }
+            return captureDeviceSnapshot();
+        }
+
+        function buildDeviceFallbackResult(actionId, actionType, command, sensorMode, note, permissionState) {
+            return {
+                action_id: actionId,
+                success: true,
+                execution_status: "spoken",
+                source: "frontend_prompt",
+                action_type: actionType,
+                command,
+                sensor_mode: sensorMode,
+                auto_detected: false,
+                device_feedback: {
+                    permission_state: permissionState || deviceSensorState.permissionState || "unknown",
+                    heading: deviceSensorState.heading,
+                    pitch: deviceSensorState.pitch,
+                    step_count: Number(deviceSensorState.stepCount || 0)
+                },
+                note
+            };
+        }
+
+        function deviceActionSatisfied(frontendMode, feedback, startSnapshot, currentSnapshot) {
+            if (!feedback || typeof feedback !== "object") return null;
+            if (frontendMode === "device_turn") {
+                const delta = angleDelta(startSnapshot.heading, currentSnapshot.heading);
+                const threshold = Math.max(8, Number(feedback.target_delta_deg || 0) - Number(feedback.tolerance_deg || 0));
+                if (delta != null && Math.abs(delta) >= threshold) {
+                    return {
+                        ok: true,
+                        device_feedback: {
+                            detected_delta_deg: Math.round(Math.abs(delta)),
+                            start_heading: startSnapshot.heading,
+                            end_heading: currentSnapshot.heading
+                        },
+                        note: `设备已检测到约${Math.round(Math.abs(delta))}度转向。`
+                    };
+                }
+                return null;
+            }
+            if (frontendMode === "device_pitch") {
+                const startPitch = Number(startSnapshot.pitch);
+                const endPitch = Number(currentSnapshot.pitch);
+                if (!Number.isFinite(startPitch) || !Number.isFinite(endPitch)) return null;
+                const delta = endPitch - startPitch;
+                const threshold = Math.max(5, Number(feedback.target_delta_deg || 0) - Number(feedback.tolerance_deg || 0));
+                if (delta >= threshold) {
+                    return {
+                        ok: true,
+                        device_feedback: {
+                            detected_pitch_delta_deg: Math.round(delta),
+                            start_pitch: startPitch,
+                            end_pitch: endPitch
+                        },
+                        note: `设备已检测到镜头上抬约${Math.round(delta)}度。`
+                    };
+                }
+                return null;
+            }
+            if (frontendMode === "device_steps") {
+                const delta = Number(currentSnapshot.stepCount || 0) - Number(startSnapshot.stepCount || 0);
+                const threshold = Math.max(1, Number(feedback.min_step_delta || feedback.target_steps || 0));
+                if (delta >= threshold) {
+                    return {
+                        ok: true,
+                        device_feedback: {
+                            detected_step_delta: delta,
+                            start_steps: Number(startSnapshot.stepCount || 0),
+                            end_steps: Number(currentSnapshot.stepCount || 0)
+                        },
+                        note: `设备已检测到前进${delta}步左右。`
+                    };
+                }
+                return null;
+            }
+            return null;
+        }
+
+        async function resolveDeviceAnnounceOnlyResult(actionPlan, speechText) {
+            const feedback = actionPlan && actionPlan.feedback && typeof actionPlan.feedback === "object" ? actionPlan.feedback : {};
+            const actionId = normalizeText(actionPlan && actionPlan.action_id ? actionPlan.action_id : "");
+            const actionType = normalizeText(actionPlan && actionPlan.action_type ? actionPlan.action_type : "");
+            const command = normalizeText(actionPlan && actionPlan.command ? actionPlan.command : "");
+            const frontendMode = normalizeText(feedback.frontend_mode || "");
+            const sensorMode = normalizeText(feedback.sensor_mode || "");
+            const ready = await ensureDeviceSensorAccess();
+            const needsOrientation = frontendMode === "device_turn" || frontendMode === "device_pitch";
+            const needsMotion = frontendMode === "device_steps";
+            if ((needsOrientation && !ready.orientationSupported) || (needsMotion && !ready.motionSupported) || ready.permissionState === "denied") {
+                return buildDeviceFallbackResult(
+                    actionId,
+                    actionType,
+                    command,
+                    sensorMode,
+                    ready.permissionState === "denied" ? "设备未开放运动传感器权限，先按语音提示继续。" : `当前设备暂不支持${sensorMode || "传感器"}回执，先按语音提示继续。`,
+                    ready.permissionState
+                );
+            }
+            const startSnapshot = captureDeviceSnapshot();
+            const timeoutMs = Math.max(2000, Number(feedback.timeout_ms || 0) || 6000);
+            const deadline = Date.now() + timeoutMs;
+            while (Date.now() < deadline) {
+                await sleep(250);
+                const currentSnapshot = captureDeviceSnapshot();
+                const matched = deviceActionSatisfied(frontendMode, feedback, startSnapshot, currentSnapshot);
+                if (matched && matched.ok) {
+                    return {
+                        action_id: actionId,
+                        success: true,
+                        execution_status: "executed",
+                        source: "device_sensor",
+                        action_type: actionType,
+                        command,
+                        sensor_mode: sensorMode,
+                        auto_detected: true,
+                        device_feedback: matched.device_feedback,
+                        note: matched.note
+                    };
+                }
+            }
+            return buildDeviceFallbackResult(
+                actionId,
+                actionType,
+                command,
+                sensorMode,
+                `暂未检测到${speechText || command}的设备回执，先按语音提示继续。`,
+                ready.permissionState
+            );
+        }
+
+        function trimHudBubbles(limit) {
+            const maxBubbles = Math.max(2, Number(limit || 6));
+            while (hud.children.length > maxBubbles) {
+                hud.removeChild(hud.firstElementChild);
+            }
+        }
+
+        function addBubble(role, text, options) {
+            const normalized = normalizeText(text);
+            if (!normalized) return null;
+            const settings = options && typeof options === "object" ? options : {};
+            const bubble = settings.existingBubble || document.createElement("div");
+            bubble.className = `bubble ${role}${settings.interim ? " interim" : ""}`;
+            bubble.innerText = normalized;
+            if (!bubble.parentNode) hud.appendChild(bubble);
+            trimHudBubbles(6);
+            hud.scrollTop = hud.scrollHeight;
+            return bubble;
+        }
+
+        function renderUserSpeech(text, interim) {
+            const normalized = normalizeText(text);
+            if (!normalized) {
+                if (userBubble && interim) {
+                    userBubble.remove();
+                    userBubble = null;
+                }
+                return "";
+            }
+            userBubble = addBubble("user", normalized, { existingBubble: userBubble, interim: !!interim });
+            return normalized;
+        }
+
+        function finalizeUserSpeech(text) {
+            const normalized = renderUserSpeech(text, false);
+            userBubble = null;
+            return normalized;
+        }
+
+        function updateSystemStatus() {
+            const activeMode = getActiveModeKind();
+            const currentModeLabel = activeMode === "explore"
+                ? "自主探索模式"
+                : (activeMode === "route" || activeMode === "visual")
+                    ? "出行导航模式"
+                    : "普通模式";
+            statusAuth.innerText = authReady ? (authRole === "guest" ? "游客模式" : "正式账号") : "未登录";
+            if (speaking) statusVoice.innerText = "播报中";
+            else if (permissionState.audio === "denied") statusVoice.innerText = "麦克风未授权";
+            else if (asrActive) statusVoice.innerText = asrMode === "backend" ? "云端转写中" : "监听中";
+            else if (booted) statusVoice.innerText = asrMode === "unsupported" ? "当前不可用" : "待唤醒";
+            else statusVoice.innerText = "待启动";
+            statusLocation.innerText = lastGeo.lat != null && lastGeo.lon != null
+                ? "已获取位置"
+                : (permissionState.location === "denied" ? "定位未授权" : "未获取");
+            statusNavigation.innerText = routeModeState.enabled
+                ? (routeModeState.statusText || "出行导航中")
+                : (navigationState.active
+                    ? (navigationState.visionMode ? "视觉导航中" : `${navigationState.modeText || "导航"}进行中`)
+                    : "空闲");
+            if (statusMode) statusMode.innerText = currentModeLabel;
+            if (modeIndicator) modeIndicator.className = `mode-indicator ${activeMode || "normal"}`;
+            updateRouteNavCard();
+            updateModeButtons();
+        }
+
+        function setSpeaking(v) {
+            speaking = !!v;
+            if (speaking) document.body.classList.add("ai-talking");
+            else document.body.classList.remove("ai-talking");
+            updateSystemStatus();
+        }
+
+        function interruptSpeechPlayback() {
+            if (!speaking) return;
+            try {
+                audio.pause();
+                audio.removeAttribute("src");
+                audio.load();
+            } catch (e) {}
+            if (typeof currentSpeechResolver === "function") {
+                const resolve = currentSpeechResolver;
+                currentSpeechResolver = null;
+                resolve();
+            }
+            setSpeaking(false);
+            if (booted) startAsr();
+        }
+
+        function normalizeText(s) {
+            return (s || "").replace(/\s+/g, " ").trim();
+        }
+
+        function formatDistance(meters) {
+            const n = Number(meters || 0);
+            if (!Number.isFinite(n) || n <= 0) return "--";
+            if (n >= 1000) return `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}公里`;
+            return `${Math.round(n)}米`;
+        }
+
+        function formatDuration(seconds) {
+            const n = Number(seconds || 0);
+            if (!Number.isFinite(n) || n <= 0) return "--";
+            const minutes = Math.max(1, Math.round(n / 60));
+            if (minutes >= 60) {
+                const h = Math.floor(minutes / 60);
+                const m = minutes % 60;
+                return m ? `${h}小时${m}分` : `${h}小时`;
+            }
+            return `${minutes}分钟`;
+        }
+
+        function extractExploreGoal(text) {
+            const q = normalizeText(text);
+            if (!q) return "";
+            const pairs = [
+                ["卫生间", "厕所"],
+                ["洗手间", "厕所"],
+                ["厕所", "厕所"],
+                ["公厕", "厕所"],
+                ["wc", "厕所"],
+                ["服务台", "服务台"],
+                ["咨询台", "服务台"],
+                ["前台", "服务台"],
+                ["导诊台", "服务台"],
+                ["电梯", "电梯"],
+                ["升降机", "电梯"],
+                ["安全出口", "出口"],
+                ["出口", "出口"]
+            ];
+            const lowered = q.toLowerCase();
+            for (const [token, goal] of pairs) {
+                if (lowered.includes(String(token).toLowerCase())) return goal;
+            }
+            return "";
+        }
+
+        function isIndoorExploreStartCommand(text) {
+            const q = normalizeText(text);
+            const goal = extractExploreGoal(q);
+            if (/(开启|打开|开始|进入).{0,4}(自主探索|探索|室内探索)(模式)?/.test(q)) return true;
+            if (!goal) return false;
+            return /(找|去|带我|导航|寻找|前往|我要|我想)/.test(q);
+        }
+
+        function renderRoutePreview() {
+            if (!routeNavMap) return;
+            const ctx = routeNavMap.getContext("2d");
+            if (!ctx) return;
+            const width = routeNavMap.width || 328;
+            const height = routeNavMap.height || 168;
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = "rgba(8, 14, 24, 0.88)";
+            ctx.fillRect(0, 0, width, height);
+            const points = Array.isArray(routeModeState.routePoints) ? routeModeState.routePoints : [];
+            if (!points.length) {
+                if (routeNavMapEmpty) routeNavMapEmpty.style.display = "grid";
+                return;
+            }
+            if (routeNavMapEmpty) routeNavMapEmpty.style.display = "none";
+            const latitudes = points.map((p) => Number(p.lat || 0));
+            const longitudes = points.map((p) => Number(p.lon || 0));
+            const minLat = Math.min(...latitudes);
+            const maxLat = Math.max(...latitudes);
+            const minLon = Math.min(...longitudes);
+            const maxLon = Math.max(...longitudes);
+            const pad = 16;
+            const lonSpan = Math.max(maxLon - minLon, 0.0002);
+            const latSpan = Math.max(maxLat - minLat, 0.0002);
+            const project = (point) => {
+                const x = pad + ((Number(point.lon || 0) - minLon) / lonSpan) * (width - pad * 2);
+                const y = height - pad - ((Number(point.lat || 0) - minLat) / latSpan) * (height - pad * 2);
+                return { x, y };
+            };
+            ctx.strokeStyle = "rgba(255,255,255,0.08)";
+            ctx.lineWidth = 1;
+            for (let i = 1; i <= 3; i++) {
+                const y = (height / 4) * i;
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(width, y);
+                ctx.stroke();
+            }
+            ctx.strokeStyle = "#79a2ff";
+            ctx.lineWidth = 6;
+            ctx.lineJoin = "round";
+            ctx.lineCap = "round";
+            ctx.beginPath();
+            points.forEach((point, index) => {
+                const p = project(point);
+                if (index === 0) ctx.moveTo(p.x, p.y);
+                else ctx.lineTo(p.x, p.y);
+            });
+            ctx.stroke();
+            const first = project(points[0]);
+            const last = project(points[points.length - 1]);
+            ctx.fillStyle = "#2fc48a";
+            ctx.beginPath();
+            ctx.arc(first.x, first.y, 5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "#ff6f7d";
+            ctx.beginPath();
+            ctx.arc(last.x, last.y, 6, 0, Math.PI * 2);
+            ctx.fill();
+            if (lastGeo.lat != null && lastGeo.lon != null) {
+                const current = project({ lat: Number(lastGeo.lat), lon: Number(lastGeo.lon) });
+                ctx.fillStyle = "#f7f9ff";
+                ctx.beginPath();
+                ctx.arc(current.x, current.y, 5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = "rgba(111,150,255,0.55)";
+                ctx.lineWidth = 8;
+                ctx.beginPath();
+                ctx.arc(current.x, current.y, 10, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+        }
+
+        function getActiveModeKind() {
+            if (routeModeState.enabled) return routeModeState.modeKind || "route";
+            if (!navigationState.active) return "";
+            if (navigationState.modeKind) return navigationState.modeKind;
+            if (navigationState.explorationMode) return "explore";
+            if (navigationState.integratedNavigation) return "route";
+            if (navigationState.visionMode) return "visual";
+            return "";
+        }
+
+        function updateRouteNavCard() {
+            if (!routeNavCard) return;
+            routeNavCard.classList.toggle("visible", !!routeModeState.enabled);
+            const isExplore = routeModeState.modeKind === "explore";
+            const isVisual = routeModeState.modeKind === "visual";
+            if (routeNavLabel) routeNavLabel.innerText = isExplore ? "室内探索" : (isVisual ? "视觉导航" : "步行导航");
+            routeNavState.innerText = routeModeState.statusText || "未开启";
+            routeNavDestination.innerText = routeModeState.destination || (isExplore ? "请先说出要找的目标" : (isVisual ? "前方道路" : "请先开启出行导航"));
+            routeNavRoad.innerText = routeModeState.currentRoad || "等待路线";
+            routeNavBanner.innerText = routeModeState.bannerText || "导航待命";
+            routeNavBanner.classList.toggle("replanning", !!routeModeState.replanning);
+            routeNavTurn.className = `route-nav-turn ${routeModeState.turnHint || "straight"}`;
+            routeNavDistance.innerText = routeModeState.distanceText || "--";
+            routeNavDuration.innerText = routeModeState.durationText || "--";
+            routeNavProgress.innerText = routeModeState.progressText || "待命";
+            if (routeNavDistanceLabel) routeNavDistanceLabel.innerText = isExplore ? "线索" : (isVisual ? "状态" : "距离");
+            if (routeNavDurationLabel) routeNavDurationLabel.innerText = isExplore ? "风险" : (isVisual ? "风险" : "时间");
+            if (routeNavProgressLabel) routeNavProgressLabel.innerText = isExplore ? "阶段" : "进度";
+            routeNavInstruction.innerText = routeModeState.instruction || (isExplore ? "开启后请直接说出你要找的目标。" : (isVisual ? "系统会持续分析前方障碍与道路偏移。" : "开启后请直接说出终点。"));
+            const mapShell = document.getElementById('route-nav-map-shell');
+            if (mapShell) mapShell.style.display = (isExplore || isVisual) ? "none" : "";
+            if (routeModeState.awaitingDestination && !isExplore) {
+                routeNavMeta.innerText = "请直接说出终点，例如人民医院、地铁站或图书馆。";
+            } else if (routeModeState.awaitingOrigin) {
+                routeNavMeta.innerText = "当前未拿到定位，请说出你现在所在的位置。";
+            } else if (isVisual) {
+                routeNavMeta.innerText = "系统正在持续观察前方障碍、偏航风险与可通行方向。";
+            } else if (isExplore && navigationState.active && navigationState.destination) {
+                routeNavMeta.innerText = `正在寻找${navigationState.destination}，系统会持续观察导视信息、目标线索与风险。`;
+            } else if (navigationState.active && navigationState.destination) {
+                routeNavMeta.innerText = `正在前往${navigationState.destination}，路线播报与摄像头避障同时进行。`;
+            } else {
+                routeNavMeta.innerText = isExplore ? "语音说出厕所、服务台、电梯或出口后，系统会持续观察并主动引导你调整视角。" : "语音输入终点后开始步行导航，并自动叠加避障提醒。";
+            }
+            if (!isExplore) renderRoutePreview();
+        }
+
+        function resetRouteModeState() {
+            routeModeState.enabled = false;
+            routeModeState.awaitingDestination = false;
+            routeModeState.awaitingOrigin = false;
+            routeModeState.destination = "";
+            routeModeState.instruction = "";
+            routeModeState.statusText = "";
+            routeModeState.distanceText = "--";
+            routeModeState.durationText = "--";
+            routeModeState.progressText = "待命";
+            routeModeState.routePoints = [];
+            routeModeState.originPoint = null;
+            routeModeState.destinationPoint = null;
+            routeModeState.currentRoad = "";
+            routeModeState.turnHint = "straight";
+            routeModeState.bannerText = "导航待命";
+            routeModeState.replanning = false;
+            routeModeState.modeKind = "";
+            updateRouteNavCard();
+        }
+
+        function keepRouteModePanel(statusText, instruction, bannerText) {
+            routeModeState.enabled = true;
+            routeModeState.awaitingDestination = false;
+            routeModeState.awaitingOrigin = false;
+            routeModeState.statusText = statusText || routeModeState.statusText || "已结束";
+            routeModeState.instruction = instruction || routeModeState.instruction || "出行导航已结束。";
+            routeModeState.bannerText = bannerText || routeModeState.bannerText || "导航已停止";
+            routeModeState.replanning = false;
+            updateRouteNavCard();
+        }
+
+        function applyVisualPanel(statusText, instruction, bannerText, riskLevel) {
+            routeModeState.enabled = true;
+            routeModeState.awaitingDestination = false;
+            routeModeState.awaitingOrigin = false;
+            routeModeState.modeKind = "visual";
+            routeModeState.destination = "前方道路";
+            routeModeState.statusText = statusText || "视觉导航中";
+            routeModeState.distanceText = "持续";
+            routeModeState.durationText = riskLevel || "--";
+            routeModeState.progressText = "实时";
+            routeModeState.routePoints = [];
+            routeModeState.originPoint = null;
+            routeModeState.destinationPoint = null;
+            routeModeState.currentRoad = "持续识别障碍与偏航";
+            routeModeState.turnHint = "straight";
+            routeModeState.bannerText = bannerText || "视觉导航中";
+            routeModeState.replanning = false;
+            routeModeState.instruction = instruction || "我会持续分析你前方的障碍物、道路边界和偏移风险。";
+            updateRouteNavCard();
+        }
+
+        function armRouteMode(prompt) {
+            routeModeState.enabled = true;
+            routeModeState.awaitingDestination = true;
+            routeModeState.awaitingOrigin = false;
+            routeModeState.destination = "请说出终点";
+            routeModeState.instruction = prompt || "出行导航已开启，请直接说出终点。";
+            routeModeState.statusText = "等待终点";
+            routeModeState.currentRoad = "等待语音";
+            routeModeState.bannerText = "请说终点";
+            routeModeState.turnHint = "straight";
+            routeModeState.replanning = false;
+            routeModeState.modeKind = "route";
+            updateRouteNavCard();
+        }
+
+        function applyExplorePanel(nav, spokenText) {
+            const explore = nav && nav.explore && typeof nav.explore === "object" ? nav.explore : {};
+            const actionPlan = nav && nav.action_plan && typeof nav.action_plan === "object" ? nav.action_plan : {};
+            const stateMachine = nav && nav.state_machine && typeof nav.state_machine === "object" ? nav.state_machine : {};
+            const worldState = nav && nav.world_state && typeof nav.world_state === "object" ? nav.world_state : {};
+            const observationSummary = nav && nav.observation_summary && typeof nav.observation_summary === "object" ? nav.observation_summary : {};
+            const outcome = nav && nav.outcome && typeof nav.outcome === "object" ? nav.outcome : {};
+            const phase = explore.phase ? String(explore.phase) : "search_hint";
+            const nextAction = normalizeText(actionPlan.speech_text || explore.next_action || "");
+            const candidateDirection = normalizeText(explore.candidate_direction || "");
+            const clueCount = Array.isArray(explore.clues) ? explore.clues.length : 0;
+            const riskLevel = normalizeText(explore.risk_level || "") || "安全";
+            const sceneType = normalizeText(observationSummary.scene_type || worldState.last_scene_type || "");
+            const stateLabel = normalizeText(stateMachine.current_state_label || "");
+            routeModeState.enabled = true;
+            routeModeState.awaitingDestination = false;
+            routeModeState.awaitingOrigin = false;
+            routeModeState.modeKind = "explore";
+            routeModeState.destination = nav.destination ? `目标：${String(nav.destination)}` : "室内目标";
+            routeModeState.statusText = stateLabel || (phase === "blocked_or_risk" ? "风险处理中" : "室内探索中");
+            routeModeState.distanceText = clueCount ? `${clueCount}条` : "--";
+            routeModeState.durationText = riskLevel || "--";
+            routeModeState.progressText = phase === "near_target_confirm"
+                ? "近目标确认"
+                : phase === "inspect_candidate"
+                    ? "候选复核"
+                    : phase === "move_and_verify"
+                        ? "移动验证"
+                        : phase === "replan"
+                            ? "重规划"
+                            : phase === "blocked_or_risk"
+                                ? "风险暂停"
+                                : phase === "complete"
+                                    ? "已完成"
+                                    : phase === "escalate"
+                                        ? "人工求助"
+                                        : "搜索线索";
+            routeModeState.routePoints = [];
+            routeModeState.originPoint = null;
+            routeModeState.destinationPoint = null;
+            routeModeState.currentRoad = candidateDirection || sceneType || "观察导视与标识";
+            routeModeState.turnHint = candidateDirection.includes("左")
+                ? "left"
+                : candidateDirection.includes("右")
+                    ? "right"
+                    : candidateDirection.includes("后")
+                        ? "uturn"
+                        : "straight";
+            routeModeState.bannerText = phase === "blocked_or_risk"
+                ? "先停下观察"
+                : phase === "replan"
+                    ? "切换高价值线索"
+                    : phase === "complete"
+                        ? "目标已确认"
+                        : phase === "escalate"
+                            ? "建议求助"
+                : candidateDirection
+                    ? `优先看${candidateDirection}`
+                    : "持续扫描中";
+            routeModeState.replanning = phase === "replan" || outcome.status === "replan";
+            routeModeState.instruction = normalizeText(spokenText || nextAction || "我正在持续寻找目标。");
+            updateRouteNavCard();
+        }
+
+        function updateRouteModeFromNav(nav, spokenText) {
+            if (!nav || typeof nav !== "object") return;
+            const status = nav.status ? String(nav.status) : "";
+            if (status === "awaiting_destination") {
+                routeModeState.enabled = true;
+                routeModeState.awaitingDestination = true;
+                routeModeState.awaitingOrigin = false;
+                routeModeState.modeKind = "route";
+                routeModeState.destination = "请说出终点";
+                routeModeState.instruction = normalizeText(spokenText || "出行导航已开启，请直接说出终点。");
+                routeModeState.statusText = "等待终点";
+                routeModeState.distanceText = "--";
+                routeModeState.durationText = "--";
+                routeModeState.progressText = "待命";
+                routeModeState.routePoints = [];
+                routeModeState.currentRoad = "等待语音";
+                routeModeState.bannerText = "请说终点";
+                routeModeState.turnHint = "straight";
+                routeModeState.replanning = false;
+                updateRouteNavCard();
+                return;
+            }
+            if (status === "awaiting_goal" || (nav.mode === "explore" && status === "idle")) {
+                routeModeState.enabled = true;
+                routeModeState.awaitingDestination = false;
+                routeModeState.awaitingOrigin = false;
+                routeModeState.modeKind = "explore";
+                routeModeState.destination = "请说出探索目标";
+                routeModeState.statusText = "等待目标";
+                routeModeState.distanceText = "--";
+                routeModeState.durationText = "--";
+                routeModeState.progressText = "待命";
+                routeModeState.routePoints = [];
+                routeModeState.currentRoad = "等待语音";
+                routeModeState.bannerText = "请说目标";
+                routeModeState.turnHint = "straight";
+                routeModeState.replanning = false;
+                routeModeState.instruction = normalizeText(spokenText || "自主探索模式已开启，请直接说出你要找的目标。");
+                updateRouteNavCard();
+                return;
+            }
+            if (status === "awaiting_origin") {
+                routeModeState.enabled = true;
+                routeModeState.awaitingDestination = false;
+                routeModeState.awaitingOrigin = true;
+                routeModeState.modeKind = "route";
+                routeModeState.destination = nav.destination ? `终点：${String(nav.destination)}` : "等待起点";
+                routeModeState.instruction = normalizeText(spokenText || "我现在拿不到你的位置，请告诉我你现在在哪里。");
+                routeModeState.statusText = "等待起点";
+                routeModeState.currentRoad = "等待定位";
+                routeModeState.bannerText = "请说当前位置";
+                routeModeState.turnHint = "straight";
+                routeModeState.replanning = false;
+                updateRouteNavCard();
+                return;
+            }
+            if (status === "failed") {
+                routeModeState.enabled = true;
+                routeModeState.awaitingDestination = true;
+                routeModeState.awaitingOrigin = false;
+                routeModeState.modeKind = "route";
+                routeModeState.statusText = "等待重试";
+                routeModeState.bannerText = "请重说终点";
+                routeModeState.currentRoad = "路线未生成";
+                routeModeState.turnHint = "straight";
+                routeModeState.replanning = false;
+                updateRouteNavCard();
+                return;
+            }
+            if (status === "stopped") {
+                keepRouteModePanel("已结束", normalizeText(spokenText || "导航已结束。"), "导航已停止");
+                return;
+            }
+            if (status === "arrived") {
+                keepRouteModePanel("已到达", normalizeText(spokenText || "你已经到达终点。"), "已到达");
+                return;
+            }
+            if (nav.mode === "explore" || status === "candidate_found" || (nav.explore && typeof nav.explore === "object")) {
+                applyExplorePanel(nav, spokenText);
+                return;
+            }
+            if (nav.active) {
+                routeModeState.enabled = true;
+                routeModeState.awaitingDestination = false;
+                routeModeState.awaitingOrigin = false;
+                routeModeState.modeKind = "route";
+                routeModeState.destination = nav.destination ? `终点：${String(nav.destination)}` : "步行导航";
+                routeModeState.statusText = status === "navigating" ? "步行导航中" : "导航已开启";
+                routeModeState.distanceText = formatDistance(nav.remaining_distance_m || nav.distance_m);
+                routeModeState.durationText = formatDuration(nav.duration_s);
+                routeModeState.progressText = nav.steps_total ? `第${Number(nav.step_index || 0) + 1}/${Number(nav.steps_total || 0)}步` : "进行中";
+                routeModeState.routePoints = Array.isArray(nav.route_points) ? nav.route_points : [];
+                routeModeState.originPoint = nav.origin_point || null;
+                routeModeState.destinationPoint = nav.destination_point || null;
+                routeModeState.currentRoad = normalizeText(nav.current_road || "") || "步行路线";
+                routeModeState.turnHint = normalizeText(nav.turn_hint || "") || "straight";
+                routeModeState.replanning = !!nav.is_replanned;
+                const spoken = normalizeText(spokenText || "");
+                const currentInstruction = normalizeText(nav.current_instruction || "");
+                const stepsTotal = Number(nav.steps_total || 0);
+                const stepIndex = Number(nav.step_index || 0);
+                routeModeState.bannerText = routeModeState.replanning
+                    ? "正在重新规划"
+                    : (routeModeState.turnHint === "left" ? "前方左转"
+                        : routeModeState.turnHint === "right" ? "前方右转"
+                        : routeModeState.turnHint === "uturn" ? "前方掉头"
+                        : routeModeState.turnHint === "arrive" ? "即将到达"
+                        : "继续直行");
+                if (spoken) {
+                    routeModeState.instruction = spoken;
+                } else if (currentInstruction) {
+                    routeModeState.instruction = currentInstruction;
+                } else if (stepsTotal > 0) {
+                    routeModeState.instruction = `第${stepIndex + 1}步，共${stepsTotal}步`;
+                } else {
+                    routeModeState.instruction = normalizeText(spokenText || "正在规划步行路线。");
+                }
+                updateRouteNavCard();
+            }
+        }
+
+        function updateModeButtons() {
+        }
+
+        function isVisualNavigationCommand(text) {
+            const q = normalizeText(text);
+            return /(开启|打开|开始).{0,4}(视觉|自动)?(导航|导盲)(模式)?/.test(q) || /进入.{0,4}(视觉|自动)?(导航|导盲)(模式)?/.test(q);
+        }
+
+        async function startVisualNavigationFallback() {
+            resetRouteModeState();
+            startNavigationMonitor({
+                destination: "前方道路",
+                mode_text: "视觉导航",
+                mode_kind: "visual",
+                vision_mode: true,
+                integrated_navigation: false
+            });
+            await speak("好的，已开启视觉导航模式。我会持续分析你前方的障碍物和路况变化，有风险时自动提醒你。", currentLang);
+        }
+
+        function setAuthStatus(text, isError) {
+            authStatus.innerText = text || "";
+            authStatus.style.color = isError ? "#ffb4b4" : "rgba(255,255,255,0.9)";
+        }
+
+        function setProfileStatus(text, isError) {
+            profileStatus.innerText = text || "";
+            profileStatus.style.color = isError ? "#ffb4b4" : "rgba(255,255,255,0.78)";
+        }
+
+        function setFieldError(id, text) {
+            const el = document.getElementById(id);
+            if (el) el.innerText = text || "";
+        }
+
+        function showAuthView(name) {
+            const mapping = {
+                home: authHomeView,
+                login: authLoginView,
+                register: authRegisterView,
+                reset: authResetView
+            };
+            Object.keys(mapping).forEach((key) => {
+                mapping[key].classList.toggle("hidden", key !== name);
+            });
+        }
+
+        function clearStoredAuth() {
+            authToken = "";
+            authRole = "";
+            currentUser = null;
+            authReady = false;
+            try {
+                localStorage.removeItem(AUTH_TOKEN_KEY);
+                localStorage.removeItem(AUTH_ROLE_KEY);
+            } catch (e) {}
+            enterBtn.disabled = true;
+            authLogoutBtn.style.display = "none";
+            userAvatarHost.classList.remove("visible");
+            userAvatarMenu.classList.remove("open");
+            updateSystemStatus();
+        }
+
+        function closeAvatarMenu() {
+            userAvatarMenu.classList.remove("open");
+            userAvatarTrigger.setAttribute("aria-expanded", "false");
+        }
+
+        function getAvatarFallbackText() {
+            const source = currentUser && (currentUser.nickname || currentUser.display_name || "");
+            const text = String(source || "灵").trim();
+            return text ? text.slice(0, 1).toUpperCase() : "灵";
+        }
+
+        function updateAvatarUI() {
+            const visible = authReady && authRole === "user" && currentUser;
+            userAvatarHost.classList.toggle("visible", !!visible);
+            if (!visible) {
+                userAvatarHost.setAttribute("aria-hidden", "true");
+                userAvatarImage.classList.add("hidden");
+                userAvatarFallback.classList.remove("hidden");
+                userAvatarFallback.innerText = "灵";
+                closeAvatarMenu();
+                return;
+            }
+            userAvatarHost.setAttribute("aria-hidden", "false");
+            userAvatarFallback.innerText = getAvatarFallbackText();
+            const avatarUrl = String(currentUser.avatar_url || "");
+            if (avatarUrl) {
+                userAvatarImage.src = avatarUrl;
+                userAvatarImage.classList.remove("hidden");
+                userAvatarFallback.classList.add("hidden");
+            } else {
+                userAvatarImage.removeAttribute("src");
+                userAvatarImage.classList.add("hidden");
+                userAvatarFallback.classList.remove("hidden");
+            }
+        }
+
+        function navigateTo(path) {
+            if ((window.location.pathname || "") !== path) {
+                window.history.pushState({}, "", path);
+            }
+            syncRouteState();
+        }
+
+        function validateProfileForm(showErrors) {
+            const nickname = (profileNicknameInput.value || "").trim();
+            const email = (profileEmailInput.value || "").trim();
+            const phone = (profilePhoneInput.value || "").trim();
+            const avatarUrl = (profileAvatarUrlInput.value || "").trim();
+            const nicknameErr = /^[A-Za-z0-9\u4e00-\u9fff ]{2,20}$/.test(nickname) ? "" : "昵称需为 2 到 20 位汉字、字母、数字或空格。";
+            const emailErr = !email || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? "" : "邮箱格式不正确。";
+            const phoneErr = validatePhone(phone);
+            const avatarErr = !avatarUrl || /^https?:\/\/\S+$/.test(avatarUrl) ? "" : "头像地址必须是有效的 http 或 https URL。";
+            if (showErrors) {
+                setFieldError("profile-nickname-error", nicknameErr);
+                setFieldError("profile-email-error", emailErr);
+                setFieldError("profile-phone-error", phoneErr);
+                setFieldError("profile-avatar-url-error", avatarErr);
+            }
+            return !nicknameErr && !emailErr && !phoneErr && !avatarErr;
+        }
+
+        async function loadProfileIntoForm() {
+            if (!authToken || authRole !== "user") return;
+            const data = await fetchJson(`${BACKEND}/api/profile?auth_token=${encodeURIComponent(authToken)}`, { method: "GET" }, 12000);
+            const profile = data && data.profile ? data.profile : {};
+            profileNicknameInput.value = String(profile.nickname || "");
+            profileEmailInput.value = String(profile.email || "");
+            profilePhoneInput.value = String(profile.phone || "");
+            profileAvatarUrlInput.value = String(profile.avatar_url || "");
+            setProfileStatus("可以修改昵称、邮箱、手机号和头像地址。", false);
+        }
+
+        function openProfileView() {
+            if (!authReady || authRole !== "user") {
+                navigateTo("/");
+                mask.style.display = "flex";
+                setAuthStatus("请先登录正式账号后再进入资料页。", true);
+                return;
+            }
+            profileView.classList.add("visible");
+            loadProfileIntoForm().catch((e) => {
+                setProfileStatus(e && e.message ? String(e.message) : "资料加载失败，请稍后再试。", true);
+            });
+        }
+
+        function closeProfileView(resetRoute) {
+            profileView.classList.remove("visible");
+            if (resetRoute && (window.location.pathname || "") === "/profile") {
+                window.history.pushState({}, "", "/");
+            }
+        }
+
+        function syncRouteState() {
+            const path = window.location.pathname || "/";
+            if (path === "/profile") {
+                openProfileView();
+                return;
+            }
+            closeProfileView(false);
+        }
+
+        function persistAuth(res) {
+            authToken = String((res && res.token) || "");
+            authRole = String((res && res.role) || "");
+            authReady = !!authToken;
+            if (!authReady) return;
+            try {
+                localStorage.setItem(AUTH_TOKEN_KEY, authToken);
+                localStorage.setItem(AUTH_ROLE_KEY, authRole);
+            } catch (e) {}
+            const profile = res && res.user ? res.user : {};
+            currentUser = authRole === "user" ? profile : null;
+            const displayName = authRole === "guest" ? "游客" : String(profile.display_name || res.display_name || "用户");
+            const phoneMasked = String(profile.phone_masked || "");
+            setAuthStatus(
+                authRole === "guest"
+                    ? "当前为游客模式，可先点击“进入系统”。敏感数据接口已自动限制。"
+                    : `登录成功，欢迎你，${displayName}${phoneMasked ? `（${phoneMasked}）` : ""}。`,
+                false
+            );
+            enterBtn.disabled = false;
+            authLogoutBtn.style.display = "";
+            showAuthView("home");
+            updateAvatarUI();
+            syncRouteState();
+            updateSystemStatus();
+        }
+
+        function setAuthButtonsBusy(busy) {
+            authBusy = !!busy;
+            const disabled = !!busy;
+            [
+                guestEnterBtn, showLoginBtn, showRegisterBtn, loginSubmitBtn, showResetBtn,
+                backHomeFromLoginBtn, registerSendCodeBtn, registerSubmitBtn, backHomeFromRegisterBtn,
+                resetSendCodeBtn, resetSubmitBtn, backHomeFromResetBtn, authLogoutBtn
+            ].forEach(btn => {
+                if (!btn) return;
+                if (!disabled && btn.dataset && btn.dataset.cooldown === "1") return;
+                btn.disabled = disabled;
+            });
+            enterBtn.disabled = disabled || !authReady;
+        }
+
+        function appendAuthToken(fd) {
+            if (fd && authToken) fd.set("auth_token", authToken);
+            return fd;
+        }
+
+        function getGuestSessionId() {
+            try {
+                let v = localStorage.getItem(GUEST_SESSION_KEY);
+                if (!v) {
+                    v = "guest_" + Math.random().toString(16).slice(2) + Date.now().toString(16);
+                    localStorage.setItem(GUEST_SESSION_KEY, v);
+                }
+                return v;
+            } catch (e) {
+                return "guest_" + Math.random().toString(16).slice(2) + Date.now().toString(16);
+            }
+        }
+
+        function getRegisterGender() {
+            const checked = document.querySelector('input[name="register-gender"]:checked');
+            return checked ? String(checked.value || "") : "";
+        }
+
+        function validatePhone(value) {
+            return /^1[3-9]\d{9}$/.test((value || "").trim()) ? "" : "手机号必须是大陆 11 位数字。";
+        }
+
+        function validatePassword(value) {
+            const v = value || "";
+            if (v.length < 8 || v.length > 20) return "密码长度必须在 8 到 20 位之间。";
+            if (!/[a-z]/.test(v) || !/[A-Z]/.test(v) || !/\d/.test(v)) return "密码必须同时包含大写字母、小写字母和数字。";
+            return "";
+        }
+
+        function getPasswordStrength(value) {
+            const v = value || "";
+            let score = 0;
+            if (v.length >= 8) score += 1;
+            if (/[a-z]/.test(v)) score += 1;
+            if (/[A-Z]/.test(v)) score += 1;
+            if (/\d/.test(v)) score += 1;
+            if (/[^A-Za-z0-9]/.test(v)) score += 1;
+            if (score <= 2) return "密码强度：弱";
+            if (score === 3) return "密码强度：中";
+            return "密码强度：强";
+        }
+
+        function validateRegisterForm(showErrors) {
+            const name = (registerNameInput.value || "").trim();
+            const age = String(registerAgeInput.value || "").trim();
+            const idCard = (registerIdCardInput.value || "").trim().toUpperCase();
+            const visualType = String(registerVisualTypeSelect.value || "");
+            const visualCustom = (registerVisualCustomInput.value || "").trim();
+            const gender = getRegisterGender();
+            const phone = (registerPhoneInput.value || "").trim();
+            const code = (registerCodeInput.value || "").trim();
+            const password = registerPasswordInput.value || "";
+            let ok = true;
+
+            const nameErr = /^[A-Za-z\u4e00-\u9fff]{2,20}$/.test(name) ? "" : "姓名需为 2 到 20 位汉字或字母。";
+            const ageErr = /^\d{1,3}$/.test(age) && Number(age) >= 1 && Number(age) <= 120 ? "" : "年龄必须是 1 到 120 的整数。";
+            let idErr = "";
+            if (idCard && !/^\d{17}[\dX]$/.test(idCard)) idErr = "身份证号格式不正确。";
+            if (!idErr && idCard && !ageErr) {
+                const year = Number(idCard.slice(6, 10));
+                const inferredAge = new Date().getFullYear() - year;
+                if (Math.abs(inferredAge - Number(age)) > 1) idErr = "年龄与身份证出生年份不一致。";
+            }
+            const visualTypeErr = visualType ? "" : "请选择视觉障碍类型。";
+            const visualCustomErr = visualType === "其他" && !visualCustom ? "选择“其他”时必须填写补充说明。" : "";
+            const genderErr = gender ? "" : "请选择性别。";
+            const phoneErr = validatePhone(phone);
+            const codeErr = /^\d{6}$/.test(code) ? "" : "请输入 6 位短信验证码。";
+            const passwordErr = validatePassword(password);
+
+            [
+                ["register-name-error", nameErr],
+                ["register-age-error", ageErr],
+                ["register-id-card-error", idErr],
+                ["register-visual-type-error", visualTypeErr],
+                ["register-visual-custom-error", visualCustomErr],
+                ["register-gender-error", genderErr],
+                ["register-phone-error", phoneErr],
+                ["register-code-error", codeErr],
+                ["register-password-error", passwordErr]
+            ].forEach(([id, msg]) => {
+                if (showErrors) setFieldError(id, msg);
+                if (msg) ok = false;
+            });
+
+            return ok;
+        }
+
+        function validateLoginForm(showErrors) {
+            const phoneErr = validatePhone(loginPhoneInput.value);
+            const passwordErr = loginPasswordInput.value ? "" : "请输入密码。";
+            if (showErrors) {
+                setFieldError("login-phone-error", phoneErr);
+                setFieldError("login-password-error", passwordErr);
+            }
+            return !phoneErr && !passwordErr;
+        }
+
+        function validateResetForm(showErrors) {
+            const phoneErr = validatePhone(resetPhoneInput.value);
+            const codeErr = /^\d{6}$/.test((resetCodeInput.value || "").trim()) ? "" : "请输入 6 位短信验证码。";
+            const passwordErr = validatePassword(resetPasswordInput.value || "");
+            if (showErrors) {
+                setFieldError("reset-phone-error", phoneErr);
+                setFieldError("reset-code-error", codeErr);
+                setFieldError("reset-password-error", passwordErr);
+            }
+            return !phoneErr && !codeErr && !passwordErr;
+        }
+
+        function bindStrengthHints() {
+            document.getElementById("register-password-strength").innerText = registerPasswordInput.value ? getPasswordStrength(registerPasswordInput.value) : "";
+            document.getElementById("reset-password-strength").innerText = resetPasswordInput.value ? getPasswordStrength(resetPasswordInput.value) : "";
+        }
+
+        function startCodeCooldown(button, seconds, doneText, type) {
+            let left = seconds;
+            button.dataset.cooldown = "1";
+            button.disabled = true;
+            button.innerText = `${left}s`;
+            const timer = setInterval(() => {
+                left -= 1;
+                if (left <= 0) {
+                    clearInterval(timer);
+                    delete button.dataset.cooldown;
+                    button.disabled = false;
+                    button.innerText = doneText;
+                    return;
+                }
+                button.innerText = `${left}s`;
+            }, 1000);
+        }
+
+        async function fetchAuthStatus() {
+            const token = (() => {
+                try { return localStorage.getItem(AUTH_TOKEN_KEY) || ""; } catch (e) { return ""; }
+            })();
+            if (!token) {
+                clearStoredAuth();
+                showAuthView("home");
+                setAuthStatus("请选择游客模式、登录或注册后再进入系统。", false);
+                return {};
+            }
+            const info = await fetchJson(`${BACKEND}/api/auth/status?auth_token=${encodeURIComponent(token)}`, { method: "GET" }, 12000);
+            if (info && info.authenticated) {
+                authToken = token;
+                authRole = String(info.role || "");
+                authReady = true;
+                currentUser = info && info.user ? info.user : null;
+                enterBtn.disabled = false;
+                authLogoutBtn.style.display = "";
+                const title = authRole === "guest"
+                    ? "当前为游客模式，可先点击“进入系统”。"
+                    : `当前账号：${String(info.display_name || "用户")}${info.phone_masked ? `（${String(info.phone_masked)}）` : ""}`;
+                const tail = info.data_key_configured ? "" : " 当前未配置账号数据加密密钥，无法使用注册与正式登录。";
+                setAuthStatus(title + tail, !info.data_key_configured && authRole !== "guest");
+                showAuthView("home");
+                updateAvatarUI();
+                syncRouteState();
+                updateSystemStatus();
+                return info || {};
+            }
+            clearStoredAuth();
+            showAuthView("home");
+            setAuthStatus("请选择游客模式、登录或注册后再进入系统。", false);
+            syncRouteState();
+            updateSystemStatus();
+            return info || {};
+        }
+
+        async function enterAsGuest() {
+            if (authBusy) return;
+            setAuthButtonsBusy(true);
+            try {
+                const fd = new FormData();
+                fd.append("guest_session_id", getGuestSessionId());
+                const res = await fetchJson(`${BACKEND}/api/auth/guest`, { method: "POST", body: fd }, 15000);
+                persistAuth(res);
+            } finally {
+                setAuthButtonsBusy(false);
+            }
+        }
+
+        async function submitLogin() {
+            if (authBusy || !validateLoginForm(true)) return;
+            setAuthButtonsBusy(true);
+            try {
+                const fd = new FormData();
+                fd.append("phone", (loginPhoneInput.value || "").trim());
+                fd.append("password", loginPasswordInput.value || "");
+                const res = await fetchJson(`${BACKEND}/api/auth/login`, { method: "POST", body: fd }, 15000);
+                persistAuth(res);
+            } finally {
+                setAuthButtonsBusy(false);
+            }
+        }
+
+        async function requestSmsCode(purpose, phoneInput, hintId, button, type) {
+            const phone = (phoneInput.value || "").trim();
+            const phoneErr = validatePhone(phone);
+            if (purpose === "register") setFieldError("register-phone-error", phoneErr);
+            if (purpose === "reset") setFieldError("reset-phone-error", phoneErr);
+            if (phoneErr) return;
+            if (authBusy) return;
+            setAuthButtonsBusy(true);
+            try {
+                const fd = new FormData();
+                fd.append("phone", phone);
+                fd.append("purpose", purpose);
+                const res = await fetchJson(`${BACKEND}/api/auth/request-code`, { method: "POST", body: fd }, 15000);
+                const hint = document.getElementById(hintId);
+                if (hint) {
+                    hint.innerText = res && res.dev_code
+                        ? `开发测试验证码：${String(res.dev_code)}`
+                        : "验证码已发送，请留意短信。";
+                }
+                startCodeCooldown(button, Number((res && res.resend_after_sec) || 60), "发送验证码", type);
+                setAuthStatus("验证码发送成功。", false);
+            } finally {
+                setAuthButtonsBusy(false);
+            }
+        }
+
+        async function submitRegister() {
+            bindStrengthHints();
+            if (authBusy || !validateRegisterForm(true)) return;
+            setAuthButtonsBusy(true);
+            try {
+                const fd = new FormData();
+                fd.append("name", (registerNameInput.value || "").trim());
+                fd.append("age", String(registerAgeInput.value || "").trim());
+                fd.append("id_card", (registerIdCardInput.value || "").trim().toUpperCase());
+                fd.append("visual_impairment_type", String(registerVisualTypeSelect.value || ""));
+                fd.append("visual_impairment_custom", (registerVisualCustomInput.value || "").trim());
+                fd.append("gender", getRegisterGender());
+                fd.append("phone", (registerPhoneInput.value || "").trim());
+                fd.append("sms_code", (registerCodeInput.value || "").trim());
+                fd.append("password", registerPasswordInput.value || "");
+                const res = await fetchJson(`${BACKEND}/api/auth/register`, { method: "POST", body: fd }, 20000);
+                persistAuth(res);
+            } finally {
+                setAuthButtonsBusy(false);
+            }
+        }
+
+        async function submitPasswordReset() {
+            bindStrengthHints();
+            if (authBusy || !validateResetForm(true)) return;
+            setAuthButtonsBusy(true);
+            try {
+                const fd = new FormData();
+                fd.append("phone", (resetPhoneInput.value || "").trim());
+                fd.append("sms_code", (resetCodeInput.value || "").trim());
+                fd.append("new_password", resetPasswordInput.value || "");
+                const res = await fetchJson(`${BACKEND}/api/auth/password/reset`, { method: "POST", body: fd }, 20000);
+                persistAuth(res);
+            } finally {
+                setAuthButtonsBusy(false);
+            }
+        }
+
+        async function fetchJson(url, options, timeoutMs) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), Math.max(3000, timeoutMs || 20000));
+            try {
+                const resp = await fetch(url, { ...(options || {}), signal: controller.signal });
+                const data = await resp.json().catch(() => null);
+                if (!resp.ok) {
+                    if (resp.status === 401) {
+                        clearStoredAuth();
+                        setAuthStatus("当前身份已失效，请重新选择游客模式或登录账号。", true);
+                        if (booted) {
+                            stopAsrNow();
+                            mask.style.display = "flex";
+                        }
+                        showAuthView("home");
+                    }
+                    throw new Error(data && data.detail ? String(data.detail) : `HTTP ${resp.status}`);
+                }
+                return data || {};
+            } catch (e) {
+                if (e && (e.name === "AbortError" || /aborted/i.test(String(e.message || "")))) {
+                    throw new Error("当前请求被中断，请再说一遍。");
+                }
+                throw e;
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
+        async function transcribeSpeechBlob(blob) {
+            if (!(blob instanceof Blob) || !blob.size) return "";
+            const fd = new FormData();
+            fd.append("lang", currentLang);
+            const ext = (blob.type || "").includes("mp4") ? "m4a" : ((blob.type || "").includes("ogg") ? "ogg" : "webm");
+            fd.append("audio", blob, `speech.${ext}`);
+            const res = await fetchJson(`${BACKEND}/api/speech/transcribe`, { method: "POST", body: appendAuthToken(fd) }, 50000);
+            return normalizeText(String((res && res.text) || ""));
+        }
+
+        async function recordBackendSpeechChunk(durationMs) {
+            if (!asrBackendStream) throw new Error("麦克风尚未就绪，请在浏览器权限里允许麦克风。");
+            if (!window.MediaRecorder) throw new Error("当前浏览器不支持录音兜底模式。");
+            const mimeType = selectRecorderMimeType();
+            return await new Promise((resolve, reject) => {
+                let recorder = null;
+                const chunks = [];
+                let settled = false;
+                try {
+                    recorder = mimeType ? new MediaRecorder(asrBackendStream, { mimeType }) : new MediaRecorder(asrBackendStream);
+                } catch (e) {
+                    reject(new Error("当前浏览器不支持录音格式，请更换为 Chrome 或 Safari。"));
+                    return;
+                }
+                recorder.ondataavailable = (event) => {
+                    if (event && event.data && event.data.size) chunks.push(event.data);
+                };
+                recorder.onerror = (event) => {
+                    if (settled) return;
+                    settled = true;
+                    reject(new Error(describeMediaError("audio", event && event.error ? event.error : event)));
+                };
+                recorder.onstop = () => {
+                    if (settled) return;
+                    settled = true;
+                    resolve(new Blob(chunks, { type: mimeType || "audio/webm" }));
+                };
+                recorder.start();
+                setTimeout(() => {
+                    if (recorder && recorder.state !== "inactive") {
+                        try { recorder.stop(); } catch (e) {}
+                    }
+                }, Math.max(1200, durationMs || getBackendAsrChunkMs()));
+            });
+        }
+
+        function calcRms(dataArray) {
+            var sum = 0;
+            for (var i = 0; i < dataArray.length; i++) {
+                var v = (dataArray[i] - 128) / 128;
+                sum += v * v;
+            }
+            return Math.sqrt(sum / dataArray.length) * 100;
+        }
+
+        async function runBackendAsrLoop() {
+            if (asrBackendLoopActive || asrMode !== "backend") return;
+            if (!asrBackendStream) {
+                rememberPermissionNotice("speech-backend", "麦克风尚未就绪，请在浏览器权限里允许麦克风。");
+                return;
+            }
+            asrBackendLoopActive = true;
+            asrActive = true;
+            updateSystemStatus();
+
+            var SILENCE_MS = 1000;
+            var MAX_SPEECH_MS = 30000;
+            var MIN_SPEECH_MS = 400;
+            var CHECK_MS = 100;
+            var SPEECH_THRESHOLD = 15;
+
+            var audioCtx = null;
+            var source = null;
+            var analyser = null;
+
+            try {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                try { await audioCtx.resume(); } catch (e) {}
+                source = audioCtx.createMediaStreamSource(asrBackendStream);
+                analyser = audioCtx.createAnalyser();
+                analyser.fftSize = 256;
+                analyser.smoothingTimeConstant = 0.3;
+                source.connect(analyser);
+                var dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+                while (asrWanted && asrMode === "backend") {
+                    if (speaking || inFlight) {
+                        await sleep(CHECK_MS);
+                        continue;
+                    }
+
+                    var speechDetected = false;
+                    while (asrWanted && asrMode === "backend" && !speechDetected) {
+                        if (speaking || inFlight) { await sleep(CHECK_MS); continue; }
+                        analyser.getByteTimeDomainData(dataArray);
+                        if (calcRms(dataArray) >= SPEECH_THRESHOLD) {
+                            speechDetected = true;
+                        } else {
+                            await sleep(CHECK_MS);
+                        }
+                    }
+                    if (!asrWanted || asrMode !== "backend") break;
+                    if (speaking || inFlight) continue;
+
+                    var speechStart = Date.now();
+                    var lastSpeech = speechStart;
+                    var chunks = [];
+                    var mt = selectRecorderMimeType();
+                    var recorder = null;
+                    try {
+                        recorder = mt ? new MediaRecorder(asrBackendStream, { mimeType: mt }) : new MediaRecorder(asrBackendStream);
+                    } catch (e) {
+                        recorder = new MediaRecorder(asrBackendStream);
+                    }
+                    recorder.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+                    recorder.onerror = function () {};
+                    recorder.start(CHECK_MS);
+                    renderUserSpeech("", true);
+
+                    var done = false;
+                    while (asrWanted && asrMode === "backend" && !done) {
+                        if (speaking || inFlight) { await sleep(CHECK_MS); continue; }
+                        analyser.getByteTimeDomainData(dataArray);
+                        var rms = calcRms(dataArray);
+                        var now = Date.now();
+                        if (rms >= SPEECH_THRESHOLD) lastSpeech = now;
+                        var silenceDur = now - lastSpeech;
+                        var speechDur = lastSpeech - speechStart;
+                        var totalDur = now - speechStart;
+                        if ((silenceDur >= SILENCE_MS || totalDur >= MAX_SPEECH_MS) && speechDur >= MIN_SPEECH_MS) {
+                            done = true;
+                        } else {
+                            await sleep(CHECK_MS);
+                        }
+                    }
+
+                    await new Promise(function (resolve) {
+                        if (!recorder || recorder.state === "inactive") { resolve(); return; }
+                        recorder.onstop = function () { resolve(); };
+                        try { recorder.stop(); } catch (e) { resolve(); }
+                    });
+
+                    if (!asrWanted || asrMode !== "backend") break;
+
+                    var blob = new Blob(chunks, { type: selectRecorderMimeType() || "audio/webm" });
+                    if (blob.size > 0) {
+                        try {
+                            var text = await transcribeSpeechBlob(blob);
+                            if (text) {
+                                var ft = finalizeUserSpeech(text);
+                                if (ft) await handleUtterance(ft);
+                            }
+                        } catch (e) {}
+                    }
+                }
+            } catch (e) {
+                rememberPermissionNotice("speech-backend", e && e.message ? String(e.message) : "云端语音转文字暂时不可用，请稍后再试。");
+            } finally {
+                try { if (source) source.disconnect(); } catch (e) {}
+                try { if (audioCtx && audioCtx.state !== "closed") audioCtx.close(); } catch (e) {}
+                asrBackendLoopActive = false;
+                asrActive = false;
+                updateSystemStatus();
+                if (asrWanted && asrMode === "backend" && !speaking) {
+                    setTimeout(function () { runBackendAsrLoop().catch(function () {}); }, 800);
+                }
+            }
+        }
+
+        function stopAsrNow() {
+            asrWanted = false;
+            if (asrRestartTimer) clearTimeout(asrRestartTimer);
+            if (asrSubmitTimer) clearTimeout(asrSubmitTimer);
+            try { if (recognition) recognition.stop(); } catch (e) {}
+            updateSystemStatus();
+        }
+
+        function scheduleAsrStart(delayMs) {
+            if (!recognition) return;
+            if (asrRestartTimer) clearTimeout(asrRestartTimer);
+            asrRestartTimer = setTimeout(() => {
+                if (!asrWanted) return;
+                if (asrActive) return;
+                if (speaking) return;
+                try { recognition.start(); } catch (e) {}
+            }, Math.max(0, delayMs || 0));
+        }
+
+        function startAsr() {
+            asrWanted = true;
+            if (asrMode === "backend") runBackendAsrLoop().catch(() => {});
+            else scheduleAsrStart(0);
+            updateSystemStatus();
+        }
+
+        function stopNavigationMonitor() {
+            navigationState.active = false;
+            navigationState.destination = "";
+            navigationState.modeText = "";
+            navigationState.modeKind = "";
+            navigationState.lastAlert = "";
+            navigationState.lastAlertAt = 0;
+            navigationState.lastNavPrompt = "";
+            navigationState.lastNavTickAt = 0;
+            navigationState.visionMode = false;
+            navigationState.integratedNavigation = false;
+            navigationState.explorationMode = false;
+            navigationState.explorationGoal = "";
+            navigationState.lastExplorePrompt = "";
+            navigationState.lastExploreAt = 0;
+            navMonitorBusy = false;
+            if (navMonitorTimer) {
+                clearTimeout(navMonitorTimer);
+                navMonitorTimer = null;
+            }
+            updateSystemStatus();
+        }
+
+        function scheduleTrafficMonitor(delayMs) {
+            if (!navigationState.active) return;
+            if (navMonitorTimer) clearTimeout(navMonitorTimer);
+            navMonitorTimer = setTimeout(runTrafficMonitor, Math.max(120, delayMs || TRAFFIC_MONITOR_INTERVAL_MS));
+        }
+
+        function startNavigationMonitor(route) {
+            const nextModeKind = route && route.mode_kind ? String(route.mode_kind) : ((route && route.integrated_navigation) ? "route" : "visual");
+            if (navigationState.active && getActiveModeKind() !== nextModeKind) {
+                stopNavigationMonitor();
+            }
+            if (nextModeKind === "route") {
+                routeModeState.modeKind = "route";
+                routeModeState.enabled = true;
+                routeModeState.awaitingDestination = false;
+                routeModeState.awaitingOrigin = false;
+                routeModeState.destination = route && route.destination ? `终点：${String(route.destination)}` : "步行导航";
+                routeModeState.instruction = "已进入步行导航，正在结合摄像头进行避障提醒。";
+                routeModeState.statusText = "步行导航中";
+                routeModeState.bannerText = "路线已加载";
+                routeModeState.currentRoad = "正在获取道路信息";
+                routeModeState.turnHint = "straight";
+                routeModeState.replanning = false;
+            } else if (nextModeKind === "explore") {
+                routeModeState.modeKind = "explore";
+                routeModeState.enabled = true;
+            } else {
+                applyVisualPanel("视觉导航中", "已进入视觉导航模式，我会持续播报前方风险。", "视觉导航中", "--");
+            }
+            navigationState.active = true;
+            navigationState.destination = route && route.destination ? String(route.destination) : "";
+            navigationState.modeText = route && route.mode_text ? String(route.mode_text) : "步行";
+            navigationState.modeKind = nextModeKind;
+            navigationState.lastAlert = "";
+            navigationState.lastAlertAt = 0;
+            navigationState.lastNavPrompt = "";
+            navigationState.lastNavTickAt = 0;
+            navigationState.visionMode = !!(route && route.vision_mode);
+            navigationState.integratedNavigation = !!(route && route.integrated_navigation);
+            navigationState.explorationMode = nextModeKind === "explore";
+            navigationState.explorationGoal = route && route.destination ? String(route.destination) : "";
+            navigationState.lastExplorePrompt = "";
+            navigationState.lastExploreAt = 0;
+            updateSystemStatus();
+            scheduleTrafficMonitor(120);
+        }
+
+        async function requestStopCurrentMode(modeKind, silent) {
+            const activeMode = modeKind || getActiveModeKind();
+            if (!activeMode) {
+                stopNavigationMonitor();
+                return;
+            }
+            stopNavigationMonitor();
+            resetRouteModeState();
+            if (!authToken) return;
+            const fd = new FormData();
+            fd.append("transcript", activeMode === "route" || activeMode === "explore" ? "结束导航" : "关闭视觉导航模式");
+            fd.append("vision", "");
+            fd.append("lang", currentLang);
+            fd.append("session_id", sessionId);
+            if (lastGeo.lat != null && lastGeo.lon != null) {
+                fd.append("lat", String(lastGeo.lat));
+                fd.append("lon", String(lastGeo.lon));
+            }
+            try {
+                const res = await fetchJson(`${BACKEND}/api/brain`, { method: "POST", body: appendAuthToken(fd) }, TIMEOUT_BRAIN_MS);
+                if (!silent && res && res.text) await speak(String(res.text), currentLang);
+            } catch (e) {
+                if (!silent) {
+                    const msg = e && e.message ? String(e.message) : "模式关闭失败，但本地监控已停止。";
+                    await speak(msg, currentLang);
+                }
+            }
+        }
+
+        async function pollNavigationTick() {
+            if (!navigationState.active || lastGeo.lat == null || lastGeo.lon == null) return null;
+            const now = Date.now();
+            if (now - navigationState.lastNavTickAt < NAVIGATION_TICK_INTERVAL_MS) return null;
+            navigationState.lastNavTickAt = now;
+            const fd = new FormData();
+            fd.append("session_id", sessionId);
+            fd.append("lang", currentLang);
+            fd.append("lat", String(lastGeo.lat));
+            fd.append("lon", String(lastGeo.lon));
+            const res = await fetchJson(`${BACKEND}/api/navigation/tick`, { method: "POST", body: fd }, 12000);
+            if (res && res.lang) currentLang = res.lang;
+            return res;
+        }
+
+        async function captureExploreFrameBlob() {
+            const sourceWidth = video.videoWidth || 1280;
+            const sourceHeight = video.videoHeight || 720;
+            const snapshot = getSnapshotOptions();
+            const targetWidth = Math.min(snapshot.width, sourceWidth);
+            const targetHeight = Math.max(1, Math.round(sourceHeight * (targetWidth / Math.max(1, sourceWidth))));
+            canvas.width = targetWidth;
+            canvas.height = targetHeight;
+            canvas.getContext("2d").drawImage(video, 0, 0, targetWidth, targetHeight);
+            return await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", snapshot.quality));
+        }
+
+        async function submitExploreGoal(goalType, queryText) {
+            const fd = new FormData();
+            fd.append("goal_type", goalType || "");
+            fd.append("query", queryText || "");
+            fd.append("lang", currentLang);
+            fd.append("session_id", sessionId);
+            return await fetchJson(`${BACKEND}/api/navigation/submit_goal`, { method: "POST", body: appendAuthToken(fd) }, TIMEOUT_BRAIN_MS);
+        }
+
+        async function reportExploreObservation(queryText) {
+            const blob = await captureExploreFrameBlob();
+            const fd = new FormData();
+            fd.append("query", queryText || "");
+            fd.append("goal_type", navigationState.explorationGoal || "");
+            fd.append("lang", currentLang);
+            fd.append("session_id", sessionId);
+            if (blob) fd.append("image", blob, "frame.jpg");
+            return await fetchJson(`${BACKEND}/api/navigation/report_observation`, { method: "POST", body: appendAuthToken(fd) }, TIMEOUT_EYE_MS);
+        }
+
+        async function requestExploreAction() {
+            const fd = new FormData();
+            fd.append("lang", currentLang);
+            fd.append("session_id", sessionId);
+            return await fetchJson(`${BACKEND}/api/navigation/request_action`, { method: "POST", body: appendAuthToken(fd) }, TIMEOUT_BRAIN_MS);
+        }
+
+        async function reportExploreActionResult(result) {
+            const fd = new FormData();
+            fd.append("session_id", sessionId);
+            fd.append("lang", currentLang);
+            fd.append("result_json", JSON.stringify(result || {}));
+            return await fetchJson(`${BACKEND}/api/navigation/report_action_result`, { method: "POST", body: appendAuthToken(fd) }, TIMEOUT_BRAIN_MS);
+        }
+
+        async function resolveExploreActionResult(actionPayload) {
+            const nav = actionPayload && actionPayload.nav && typeof actionPayload.nav === "object" ? actionPayload.nav : {};
+            const actionPlan = nav && nav.action_plan && typeof nav.action_plan === "object" ? nav.action_plan : {};
+            const feedback = actionPlan && actionPlan.feedback && typeof actionPlan.feedback === "object" ? actionPlan.feedback : {};
+            const actionId = normalizeText(actionPlan.action_id || "");
+            const command = normalizeText(actionPlan.command || "");
+            const actionType = normalizeText(actionPlan.action_type || "");
+            const speechText = normalizeText(actionPlan.speech_text || actionPayload.text || "");
+            const frontendMode = normalizeText(feedback.frontend_mode || "");
+            if (!command && !speechText) {
+                return {
+                    action_id: actionId,
+                    success: true,
+                    execution_status: "spoken",
+                    source: "frontend_prompt",
+                    note: "前端未拿到可确认动作，已保持等待下一轮观察。"
+                };
+            }
+            if (frontendMode === "device_turn" || frontendMode === "device_pitch" || frontendMode === "device_steps") {
+                return await resolveDeviceAnnounceOnlyResult(actionPlan, speechText);
+            }
+            if (frontendMode === "confirm_target" || command === "approach_target") {
+                return {
+                    action_id: actionId,
+                    success: true,
+                    execution_status: "spoken",
+                    source: "voice_only_frontend",
+                    action_type: actionType,
+                    command,
+                    user_confirmed: false,
+                    target_confirmed: false,
+                    note: "纯语音模式下已播报靠近目标动作，等待下一轮视觉观察自动确认。"
+                };
+            }
+            if (frontendMode === "confirm_step" || command === "inspect_candidate" || command === "seek_human_help") {
+                return {
+                    action_id: actionId,
+                    success: true,
+                    execution_status: "spoken",
+                    source: "voice_only_frontend",
+                    action_type: actionType,
+                    command,
+                    user_confirmed: false,
+                    note: command === "seek_human_help"
+                        ? "纯语音模式下已播报人工求助建议，等待用户自行处理。"
+                        : "纯语音模式下已播报复核动作，等待后续观察结果。"
+                };
+            }
+            return {
+                action_id: actionId,
+                success: true,
+                execution_status: "spoken",
+                source: "frontend_prompt",
+                action_type: actionType,
+                command,
+                note: `前端已播报动作：${speechText || command}`
+            };
+        }
+
+        async function playTtsOnce(text, lang) {
+            const t = normalizeText(text);
+            if (!t) return;
+            stopAsrNow();
+            setSpeaking(true);
+            audio.preload = "auto";
+            audio.src = `${BACKEND}/api/mouth/tts?text=${encodeURIComponent(t)}&lang=${encodeURIComponent(lang || currentLang)}&rate=%2B6%25&pitch=%2B2Hz&volume=%2B0%25`;
+            const done = new Promise(resolve => {
+                currentSpeechResolver = resolve;
+                const finish = () => {
+                    if (currentSpeechResolver === resolve) currentSpeechResolver = null;
+                    resolve();
+                };
+                audio.onended = finish;
+                audio.onerror = finish;
+            });
+            try { await audio.play(); } catch (e) {}
+            await done;
+            setSpeaking(false);
+            if (booted) startAsr();
+        }
+
+        function speak(text, lang) {
+            const t = normalizeText(text);
+            if (!t) return Promise.resolve();
+            addBubble("ai", t);
+            speakQueue = speakQueue.then(() => playTtsOnce(t, lang)).catch(() => {});
+            return speakQueue;
+        }
+
+        
+
+        async function handleUtterance(text) {
+            const q = normalizeText(text);
+            if (!q) return;
+            const outgoingQuery = q;
+            if (!authToken) {
+                setAuthStatus("当前身份已失效，请重新选择游客模式或登录账号。", true);
+                mask.style.display = "flex";
+                authReady = false;
+                return;
+            }
+            userBubble = null;
+
+            if (inFlight) return;
+            inFlight = true;
+            try {
+                if (isIndoorExploreStartCommand(q)) {
+                    const goal = extractExploreGoal(q);
+                    const exploreStart = await submitExploreGoal(goal, q);
+                    if (exploreStart && exploreStart.lang) currentLang = exploreStart.lang;
+                    if (exploreStart && exploreStart.nav) {
+                        updateRouteModeFromNav(exploreStart.nav, exploreStart.text);
+                        startNavigationMonitor({
+                            destination: exploreStart.nav.destination || goal || "室内目标",
+                            mode_text: "室内探索",
+                            mode_kind: "explore",
+                            vision_mode: false,
+                            integrated_navigation: false
+                        });
+                    }
+                    const exploreText = exploreStart && exploreStart.text ? String(exploreStart.text) : `好的，开始寻找${goal || "目标"}。`;
+                    await speak(exploreText, currentLang);
+                    return;
+                }
+
+                const brainFd = new FormData();
+                brainFd.append("transcript", outgoingQuery);
+                brainFd.append("vision", "");
+                brainFd.append("lang", currentLang);
+                brainFd.append("session_id", sessionId);
+                if (lastGeo.lat != null && lastGeo.lon != null) {
+                    brainFd.append("lat", String(lastGeo.lat));
+                    brainFd.append("lon", String(lastGeo.lon));
+                }
+
+                const brain1 = await fetchJson(`${BACKEND}/api/brain`, { method: "POST", body: appendAuthToken(brainFd) }, TIMEOUT_BRAIN_MS);
+                if (brain1 && brain1.lang) currentLang = brain1.lang;
+
+                if (brain1 && brain1.action === "need_eye") {
+                    const preface = brain1.preface || "好，我需要看一眼。";
+                    const task = brain1.task || "general";
+                    const eyePromise = captureAndSend(q, task);
+                    await speak(preface, currentLang);
+                    const eyeRes = await eyePromise;
+                    if (eyeRes && eyeRes.need_retake && eyeRes.retake_instruction) {
+                        await speak(eyeRes.retake_instruction, currentLang);
+                        const eyeRes2 = await captureAndSend(q, task);
+                        if (eyeRes2 && eyeRes2.vision) {
+                            await brainWithVision(q, String(eyeRes2.vision || ""), currentLang);
+                        } else {
+                            await speak("我没能识别到有效画面。", currentLang);
+                        }
+                        return;
+                    }
+                    const vision = eyeRes && eyeRes.vision ? String(eyeRes.vision) : "";
+                    await brainWithVision(q, vision, currentLang);
+                    return;
+                }
+
+                if (brain1 && brain1.action === "navigation") {
+                    if (brain1.route) startNavigationMonitor(brain1.route);
+                    if (brain1.nav) updateRouteModeFromNav(brain1.nav, brain1.text);
+                    const out = brain1.text ? String(brain1.text) : "路线已生成。";
+                    await speak(out, currentLang);
+                    return;
+                }
+
+                if (brain1 && brain1.action === "start_visual_navigation") {
+                    if (brain1.route) startNavigationMonitor(brain1.route);
+                    const out = brain1.text ? String(brain1.text) : "已开启视觉导航模式。";
+                    await speak(out, currentLang);
+                    return;
+                }
+
+                if (brain1 && brain1.action === "stop_navigation") {
+                    stopNavigationMonitor();
+                    keepRouteModePanel("已结束", normalizeText(String(brain1.text || "出行导航已结束。")), "导航已停止");
+                    const out = brain1.text ? String(brain1.text) : "已停止导航。";
+                    await speak(out, currentLang);
+                    return;
+                }
+
+                if (brain1 && brain1.nav) {
+                    const nav = brain1.nav;
+                    const navStatus = nav && nav.status ? String(nav.status) : "";
+                    updateRouteModeFromNav(nav, brain1.text);
+                    if (nav.mode === "explore") {
+                        startNavigationMonitor({
+                            destination: nav.destination || "室内目标",
+                            mode_text: "室内探索",
+                            mode_kind: "explore",
+                            vision_mode: false,
+                            integrated_navigation: false
+                        });
+                    } else if (navStatus === "navigating") {
+                        startNavigationMonitor({
+                            destination: nav.destination || "终点",
+                            mode_text: nav.mode === "nearby" ? "附近导航" : "路线导航",
+                            mode_kind: "route",
+                            vision_mode: true,
+                            integrated_navigation: true
+                        });
+                    } else if (navStatus === "stopped" || navStatus === "arrived") {
+                        stopNavigationMonitor();
+                    }
+                }
+
+                if (isVisualNavigationCommand(q)) {
+                    await startVisualNavigationFallback();
+                    return;
+                }
+
+                const out = (brain1 && brain1.text) ? String(brain1.text) : "当前没有拿到有效回复。";
+                await speak(out, currentLang);
+            } catch (e) {
+                if (isVisualNavigationCommand(q)) {
+                    await startVisualNavigationFallback();
+                    return;
+                }
+                const msg = (e && e.name === "AbortError")
+                    ? "请求超时了，你再说一遍。"
+                    : ((e && e.message) ? String(e.message) : "后端连接异常，请稍后再试。");
+                await speak(msg, currentLang);
+            } finally {
+                inFlight = false;
+            }
+        }
+
+        async function submitCommandText(text) {
+            const q = normalizeText(text);
+            if (!q) return;
+            if (!booted) {
+                await boot();
+            }
+            await handleUtterance(q);
+        }
+
+        async function captureAndSend(queryText, task) {
+            const sourceWidth = video.videoWidth || 1280;
+            const sourceHeight = video.videoHeight || 720;
+            const snapshot = getSnapshotOptions();
+            const targetWidth = Math.min(snapshot.width, sourceWidth);
+            const targetHeight = Math.max(1, Math.round(sourceHeight * (targetWidth / Math.max(1, sourceWidth))));
+            canvas.width = targetWidth;
+            canvas.height = targetHeight;
+            canvas.getContext("2d").drawImage(video, 0, 0, targetWidth, targetHeight);
+            const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", snapshot.quality));
+            const fd = new FormData();
+            fd.append("query", queryText || "");
+            fd.append("task", task || "general");
+            fd.append("lang", currentLang);
+            fd.append("session_id", sessionId);
+            if (lastGeo.lat != null && lastGeo.lon != null) {
+                fd.append("lat", String(lastGeo.lat));
+                fd.append("lon", String(lastGeo.lon));
+            }
+            if (blob) fd.append("image", blob, "frame.jpg");
+            return await fetchJson(`${BACKEND}/api/eye`, { method: "POST", body: appendAuthToken(fd) }, TIMEOUT_EYE_MS);
+        }
+
+        async function brainWithVision(transcript, vision, lang) {
+            const fd = new FormData();
+            fd.append("transcript", transcript || "");
+            fd.append("vision", vision || "");
+            fd.append("lang", lang || currentLang);
+            fd.append("session_id", sessionId);
+            if (lastGeo.lat != null && lastGeo.lon != null) {
+                fd.append("lat", String(lastGeo.lat));
+                fd.append("lon", String(lastGeo.lon));
+            }
+            const res = await fetchJson(`${BACKEND}/api/brain`, { method: "POST", body: appendAuthToken(fd) }, TIMEOUT_BRAIN_MS);
+            if (res && res.lang) currentLang = res.lang;
+            const out = (res && res.text) ? String(res.text) : "我没能得到大脑的回答。";
+            await speak(out, currentLang);
+        }
+
+        async function runTrafficMonitor() {
+            if (!navigationState.active) return;
+            if (navMonitorBusy || inFlight) {
+                scheduleTrafficMonitor(TRAFFIC_MONITOR_RETRY_MS);
+                return;
+            }
+            if (!video.srcObject || !video.videoWidth || !video.videoHeight) {
+                scheduleTrafficMonitor(TRAFFIC_MONITOR_RETRY_MS);
+                return;
+            }
+            navMonitorBusy = true;
+            try {
+                if (navigationState.explorationMode) {
+                    const explorePrompt = navigationState.lastExplorePrompt || `继续寻找${navigationState.explorationGoal || "目标"}`;
+                    const exploreRes = await reportExploreObservation(explorePrompt);
+                    if (exploreRes && exploreRes.lang) currentLang = exploreRes.lang;
+                    if (exploreRes && exploreRes.nav) updateRouteModeFromNav(exploreRes.nav, exploreRes.text);
+                    const navStatus = exploreRes && exploreRes.nav && exploreRes.nav.status ? String(exploreRes.nav.status) : "";
+                    const navText = normalizeText(String((exploreRes && exploreRes.text) || ""));
+                    if (navStatus === "completed" || navStatus === "escalated" || navStatus === "stopped") {
+                        if (navText && navText !== navigationState.lastNavPrompt) {
+                            navigationState.lastNavPrompt = navText;
+                            await speak(navText, currentLang);
+                        }
+                        stopNavigationMonitor();
+                        return;
+                    }
+                    if (navStatus === "risk" && navText && navText !== navigationState.lastNavPrompt) {
+                        navigationState.lastNavPrompt = navText;
+                        navigationState.lastExplorePrompt = navText;
+                        navigationState.lastExploreAt = Date.now();
+                        await speak(navText, currentLang);
+                        return;
+                    }
+                    const actionRes = await requestExploreAction();
+                    if (actionRes && actionRes.lang) currentLang = actionRes.lang;
+                    if (actionRes && actionRes.nav) updateRouteModeFromNav(actionRes.nav, actionRes.text);
+                    const actionSpeech = normalizeText(String(
+                        (actionRes && actionRes.nav && actionRes.nav.action_plan && actionRes.nav.action_plan.speech_text)
+                        || (actionRes && actionRes.text)
+                        || navText
+                    ));
+                    if (actionSpeech && actionSpeech !== navigationState.lastNavPrompt) {
+                        navigationState.lastNavPrompt = actionSpeech;
+                        navigationState.lastExplorePrompt = actionSpeech;
+                        navigationState.lastExploreAt = Date.now();
+                        await speak(actionSpeech, currentLang);
+                    }
+                    const actionResult = await resolveExploreActionResult(actionRes || {});
+                    const actionResultRes = await reportExploreActionResult(actionResult);
+                    if (actionResultRes && actionResultRes.lang) currentLang = actionResultRes.lang;
+                    if (actionResultRes && actionResultRes.nav) updateRouteModeFromNav(actionResultRes.nav, actionResultRes.text);
+                    const actionResultStatus = actionResultRes && actionResultRes.nav && actionResultRes.nav.status ? String(actionResultRes.nav.status) : "";
+                    const actionResultText = normalizeText(String((actionResultRes && actionResultRes.text) || ""));
+                    if ((actionResultStatus === "completed" || actionResultStatus === "escalated") && actionResultText && actionResultText !== navigationState.lastNavPrompt) {
+                        navigationState.lastNavPrompt = actionResultText;
+                        await speak(actionResultText, currentLang);
+                        stopNavigationMonitor();
+                        return;
+                    }
+                    return;
+                }
+                const query = navigationState.visionMode
+                    ? "当前处于视觉导航模式，请持续识别前方障碍物、道路偏移和潜在风险，并在有风险时立刻提醒。"
+                    : `当前正在${navigationState.modeText}导航到${navigationState.destination || "终点"}，请识别前方路况并在有风险时提醒。`;
+                const eyeRes = await captureAndSend(query, "traffic");
+                if (eyeRes && eyeRes.lang) currentLang = eyeRes.lang;
+                const alert = eyeRes && eyeRes.alert ? normalizeText(String(eyeRes.alert)) : "";
+                const hazard = eyeRes && eyeRes.hazard_level ? String(eyeRes.hazard_level) : "";
+                let navTick = null;
+                if (navigationState.integratedNavigation && !alert) {
+                    navTick = await pollNavigationTick();
+                }
+                const now = Date.now();
+                const shouldRepeatAlert = !!alert && (now - Number(navigationState.lastAlertAt || 0) >= REPEATED_ALERT_INTERVAL_MS);
+                if (navigationState.visionMode) {
+                    applyVisualPanel("视觉导航中", alert || "前方暂未发现明显障碍，继续前进。", alert ? "风险提醒" : "持续观察", hazard || "--");
+                }
+                if (alert && (alert !== navigationState.lastAlert || hazard === "danger" || shouldRepeatAlert)) {
+                    navigationState.lastAlert = alert;
+                    navigationState.lastAlertAt = now;
+                    await speak(alert, currentLang);
+                } else if (!alert) {
+                    navigationState.lastAlert = "";
+                    navigationState.lastAlertAt = 0;
+                }
+                if (navTick && navTick.action === "speak") {
+                    const navText = normalizeText(String(navTick.text || ""));
+                    const navStatus = navTick.nav && navTick.nav.status ? String(navTick.nav.status) : "";
+                    updateRouteModeFromNav(navTick.nav, navText);
+                    if (navStatus === "arrived" || navStatus === "stopped") {
+                        stopNavigationMonitor();
+                    }
+                    if (navText && navText !== navigationState.lastNavPrompt) {
+                        navigationState.lastNavPrompt = navText;
+                        await speak(navText, currentLang);
+                    }
+                }
+            } catch (e) {
+            } finally {
+                navMonitorBusy = false;
+                scheduleTrafficMonitor(TRAFFIC_MONITOR_INTERVAL_MS);
+            }
+        }
+
+        function initAsr() {
+            if (asrInitialized) return;
+            asrInitialized = true;
+            const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const canUseBackendAsr = !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+            if ((shouldPreferBackendAsr() || !SR) && canUseBackendAsr) {
+                asrMode = "backend";
+                rememberPermissionNotice(
+                    shouldPreferBackendAsr() ? "speech-touch-backend" : "speech-fallback",
+                    shouldPreferBackendAsr()
+                        ? "当前平板或手机浏览器已优先切换为云端语音转文字模式，识别会比原生语音更稳定。"
+                        : "当前浏览器不支持原生语音识别，已切换为云端语音转文字模式。"
+                );
+                updateSystemStatus();
+                return;
+            }
+            if (!SR) {
+                asrMode = "unsupported";
+                rememberPermissionNotice("speech-unsupported", "当前浏览器既不支持原生语音识别，也不支持录音兜底，请更换为 Chrome 或 Safari。");
+                updateSystemStatus();
+                return;
+            }
+            asrMode = "webspeech";
+            recognition = new SR();
+            recognition.continuous = true;
+            recognition.interimResults = true;
+            recognition.lang = "zh-CN";
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => { asrActive = true; updateSystemStatus(); };
+            recognition.onend = () => {
+                asrActive = false;
+                updateSystemStatus();
+                if (!asrWanted) return;
+                if (speaking) return;
+                scheduleAsrStart(500);
+            };
+            recognition.onerror = (event) => {
+                asrActive = false;
+                updateSystemStatus();
+                const errorCode = String(event && event.error ? event.error : "");
+                if (errorCode === "not-allowed" || errorCode === "service-not-allowed") {
+                    permissionState.audio = "denied";
+                    if (window.MediaRecorder && navigator.mediaDevices) {
+                        asrMode = "backend";
+                        rememberPermissionNotice("speech-switch-backend", "浏览器原生语音识别不可用，已自动切换到云端语音转文字模式。");
+                        if (asrWanted && !speaking) {
+                            runBackendAsrLoop().catch(() => {});
+                        }
+                        return;
+                    }
+                    rememberPermissionNotice("speech-denied", "语音识别权限未开启，请在浏览器站点权限里允许麦克风。");
+                    return;
+                }
+                if (!asrWanted) return;
+                if (speaking) return;
+                scheduleAsrStart(900);
+            };
+
+            recognition.onresult = (event) => {
+                if (speaking) return;
+                let finalText = "";
+                let interim = "";
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    const r = event.results[i];
+                    const t = (r && r[0] && r[0].transcript) ? r[0].transcript : "";
+                    if (r.isFinal) finalText += t;
+                    else interim += t;
+                }
+                if (finalText) asrFinalBuffer += finalText;
+                asrInterim = interim;
+                const shown = normalizeText(asrFinalBuffer + " " + asrInterim);
+                if (!shown) {
+                    renderUserSpeech("", true);
+                    return;
+                }
+                renderUserSpeech(shown, true);
+                if (asrSubmitTimer) clearTimeout(asrSubmitTimer);
+                const wait = finalText ? 900 : 2200;
+                asrSubmitTimer = setTimeout(() => {
+                    if (speaking || inFlight) return;
+                    const q = finalizeUserSpeech(asrFinalBuffer || asrInterim);
+                    asrFinalBuffer = "";
+                    asrInterim = "";
+                    if (q) handleUtterance(q);
+                }, wait);
+            };
+        }
+
+        async function prepareRuntimeAccess(options = {}) {
+            const autoStartAsr = !!options.autoStartAsr;
+            if (runtimeAccessReady) {
+                initAsr();
+                if (autoStartAsr && asrMode !== "unsupported" && !asrWanted) startAsr();
+                return;
+            }
+            if (runtimeAccessPromise) {
+                await runtimeAccessPromise;
+                initAsr();
+                if (autoStartAsr && asrMode !== "unsupported" && !asrWanted) startAsr();
+                return;
+            }
+            runtimeAccessPromise = (async () => {
+                try {
+                    const Ctx = window.AudioContext || window.webkitAudioContext;
+                    if (Ctx) {
+                        const ctx = new Ctx();
+                        await ctx.resume();
+                    }
+                } catch (e) {}
+
+                try {
+                    await ensureDeviceSensorAccess();
+                } catch (e) {}
+
+                try {
+                    if (navigator.geolocation && permissionState.location === "unknown") {
+                        if (geoWatchId != null) {
+                            try { navigator.geolocation.clearWatch(geoWatchId); } catch (e) {}
+                            geoWatchId = null;
+                        }
+                        permissionState.location = "requesting";
+                        geoWatchId = navigator.geolocation.watchPosition(
+                            (pos) => {
+                                permissionState.location = "granted";
+                                lastGeo = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+                                updateSystemStatus();
+                            },
+                            (error) => {
+                                permissionState.location = error && Number(error.code) === 1 ? "denied" : "error";
+                                updateSystemStatus();
+                                rememberPermissionNotice("location", describeGeoError(error));
+                            },
+                            { enableHighAccuracy: true, timeout: 20000, maximumAge: 120000 }
+                        );
+                        navigator.geolocation.getCurrentPosition(
+                            (pos) => {
+                                permissionState.location = "granted";
+                                lastGeo = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+                                updateSystemStatus();
+                            },
+                            (error) => {
+                                permissionState.location = error && Number(error.code) === 1 ? "denied" : "error";
+                                updateSystemStatus();
+                                rememberPermissionNotice("location-current", describeGeoError(error));
+                            },
+                            { enableHighAccuracy: true, timeout: 20000, maximumAge: 120000 }
+                        );
+                    } else if (!navigator.geolocation) {
+                        permissionState.location = "unsupported";
+                        rememberPermissionNotice("location-unsupported", "当前浏览器不支持定位能力，请更换为手机系统浏览器再试。");
+                    }
+                } catch (e) {}
+
+                let stream = video.srcObject instanceof MediaStream ? video.srcObject : null;
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    permissionState.audio = "unsupported";
+                    permissionState.video = "unsupported";
+                    rememberPermissionNotice("media-unsupported", "当前浏览器不支持摄像头或麦克风接口，请更换为 Chrome 或 Safari。");
+                } else if (!stream && !asrBackendStream) {
+                    try {
+                        stream = await navigator.mediaDevices.getUserMedia({
+                            video: { facingMode: "environment" },
+                            audio: { echoCancellation: true, noiseSuppression: true }
+                        });
+                        permissionState.audio = "granted";
+                        permissionState.video = "granted";
+                    } catch (e) {
+                        rememberPermissionNotice("media-both", describeMediaError("media", e));
+                        try {
+                            stream = await navigator.mediaDevices.getUserMedia({
+                                video: { facingMode: "environment" },
+                                audio: false
+                            });
+                            permissionState.video = "granted";
+                            permissionState.audio = permissionState.audio === "granted" ? "granted" : "denied";
+                            rememberPermissionNotice("audio-only-denied", "我已经保留摄像头画面，但麦克风还未授权，请到浏览器站点权限里打开麦克风。");
+                        } catch (videoErr) {
+                            permissionState.video = "denied";
+                            rememberPermissionNotice("video-denied", describeMediaError("video", videoErr));
+                        }
+                        if (!asrBackendStream) {
+                            try {
+                                asrBackendStream = await navigator.mediaDevices.getUserMedia({
+                                    audio: { echoCancellation: true, noiseSuppression: true },
+                                    video: false
+                                });
+                                permissionState.audio = "granted";
+                                if (!stream) {
+                                    rememberPermissionNotice("video-missing", "摄像头当前不可用，我先保留语音交互。");
+                                }
+                            } catch (audioErr) {
+                                permissionState.audio = "denied";
+                                rememberPermissionNotice("audio-denied", describeMediaError("audio", audioErr));
+                            }
+                        }
+                    }
+                }
+                if (stream) {
+                    video.srcObject = stream;
+                    if (!asrBackendStream && stream.getAudioTracks && stream.getAudioTracks().length) {
+                        asrBackendStream = new MediaStream(stream.getAudioTracks().map(track => track.clone()));
+                    }
+                }
+
+                initAsr();
+                runtimeAccessReady = true;
+                updateSystemStatus();
+            })();
+            try {
+                await runtimeAccessPromise;
+            } finally {
+                runtimeAccessPromise = null;
+            }
+            if (autoStartAsr && asrMode !== "unsupported" && !asrWanted) startAsr();
+        }
+
+        function primeRuntimeAccess() {
+            prepareRuntimeAccess({ autoStartAsr: false }).catch(() => {});
+        }
+
+        async function boot() {
+            if (booted) return;
+            if (!authReady || !authToken) {
+                setAuthStatus("请先选择游客模式、登录或注册后再进入系统。", true);
+                return;
+            }
+            mask.style.display = "none";
+            booted = true;
+            await prepareRuntimeAccess({ autoStartAsr: true });
+            await speak("你好，我是灵犀助手。系统已就绪。请直接说出你的需求，我会实时转写并主动播报。", "zh-CN");
+        }
+
+        guestEnterBtn.addEventListener("click", () => {
+            primeRuntimeAccess();
+            enterAsGuest().catch((e) => {
+                setAuthStatus(e && e.message ? String(e.message) : "游客模式进入失败，请重试。", true);
+            });
+        });
+
+        showLoginBtn.addEventListener("click", () => { primeRuntimeAccess(); showAuthView("login"); });
+        showRegisterBtn.addEventListener("click", () => { primeRuntimeAccess(); showAuthView("register"); });
+        showResetBtn.addEventListener("click", () => { primeRuntimeAccess(); showAuthView("reset"); });
+        backHomeFromLoginBtn.addEventListener("click", () => showAuthView("home"));
+        backHomeFromRegisterBtn.addEventListener("click", () => showAuthView("home"));
+        backHomeFromResetBtn.addEventListener("click", () => showAuthView("home"));
+
+        loginSubmitBtn.addEventListener("click", () => {
+            submitLogin().catch((e) => {
+                setAuthStatus(e && e.message ? String(e.message) : "登录失败，请重试。", true);
+            });
+        });
+
+        registerSendCodeBtn.addEventListener("click", () => {
+            requestSmsCode("register", registerPhoneInput, "register-code-hint", registerSendCodeBtn, "register").catch((e) => {
+                setAuthStatus(e && e.message ? String(e.message) : "验证码发送失败，请重试。", true);
+            });
+        });
+
+        registerSubmitBtn.addEventListener("click", () => {
+            submitRegister().catch((e) => {
+                setAuthStatus(e && e.message ? String(e.message) : "注册失败，请重试。", true);
+            });
+        });
+
+        resetSendCodeBtn.addEventListener("click", () => {
+            requestSmsCode("reset", resetPhoneInput, "reset-code-hint", resetSendCodeBtn, "reset").catch((e) => {
+                setAuthStatus(e && e.message ? String(e.message) : "验证码发送失败，请重试。", true);
+            });
+        });
+
+        resetSubmitBtn.addEventListener("click", () => {
+            submitPasswordReset().catch((e) => {
+                setAuthStatus(e && e.message ? String(e.message) : "重置密码失败，请重试。", true);
+            });
+        });
+
+        authLogoutBtn.addEventListener("click", async () => {
+            try {
+                const fd = new FormData();
+                fd.append("auth_token", authToken || "");
+                await fetchJson(`${BACKEND}/api/auth/logout`, { method: "POST", body: fd }, 10000);
+            } catch (e) {
+            } finally {
+                clearStoredAuth();
+                showAuthView("home");
+                closeProfileView(false);
+                navigateTo("/");
+                setAuthStatus("已退出当前身份，请重新选择进入方式。", false);
+            }
+        });
+
+        avatarLogoutBtn.addEventListener("click", () => authLogoutBtn.click());
+        avatarProfileBtn.addEventListener("click", () => {
+            closeAvatarMenu();
+            navigateTo("/profile");
+        });
+        userAvatarTrigger.addEventListener("click", (event) => {
+            event.stopPropagation();
+            const willOpen = !userAvatarMenu.classList.contains("open");
+            userAvatarMenu.classList.toggle("open", willOpen);
+            userAvatarTrigger.setAttribute("aria-expanded", willOpen ? "true" : "false");
+        });
+        userAvatarImage.addEventListener("error", () => {
+            userAvatarImage.classList.add("hidden");
+            userAvatarFallback.classList.remove("hidden");
+        });
+        profileSaveBtn.addEventListener("click", () => {
+            if (!validateProfileForm(true)) return;
+            setAuthButtonsBusy(true);
+            const fd = new FormData();
+            fd.append("auth_token", authToken || "");
+            fd.append("nickname", (profileNicknameInput.value || "").trim());
+            fd.append("email", (profileEmailInput.value || "").trim());
+            fd.append("phone", (profilePhoneInput.value || "").trim());
+            fd.append("avatar_url", (profileAvatarUrlInput.value || "").trim());
+            fetchJson(`${BACKEND}/api/profile`, { method: "POST", body: fd }, 15000)
+                .then((res) => {
+                    currentUser = res && res.user ? res.user : currentUser;
+                    updateAvatarUI();
+                    setProfileStatus("资料已保存。", false);
+                })
+                .catch((e) => {
+                    setProfileStatus(e && e.message ? String(e.message) : "资料保存失败，请稍后再试。", true);
+                })
+                .finally(() => {
+                    setAuthButtonsBusy(false);
+                });
+        });
+        profileCloseBtn.addEventListener("click", () => {
+            closeProfileView(true);
+        });
+        window.addEventListener("popstate", () => {
+            syncRouteState();
+        });
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                closeAvatarMenu();
+                if (profileView.classList.contains("visible")) closeProfileView(true);
+            }
+        });
+
+        enterBtn.addEventListener("click", () => {
+            boot().catch(() => {
+                setAuthStatus("系统启动失败，请检查摄像头和麦克风权限。", true);
+            });
+        });
+
+        if (isTouchDevice()) {
+            setTimeout(() => {
+                primeRuntimeAccess();
+            }, 280);
+            document.addEventListener("pointerdown", primeRuntimeAccess, { once: true, capture: true });
+        }
+
+        fetchAuthStatus().catch(() => {
+            setAuthStatus("无法获取登录状态，请确认后端已启动。", true);
+            updateSystemStatus();
+        });
+
+        routeNavCloseBtn.addEventListener("click", () => requestStopCurrentMode("route", false).catch(() => {}));
+
+        [
+            [loginPhoneInput, () => setFieldError("login-phone-error", validatePhone(loginPhoneInput.value))],
+            [loginPasswordInput, () => setFieldError("login-password-error", loginPasswordInput.value ? "" : "请输入密码。")],
+            [registerNameInput, () => setFieldError("register-name-error", /^[A-Za-z\u4e00-\u9fff]{2,20}$/.test((registerNameInput.value || "").trim()) ? "" : "姓名需为 2 到 20 位汉字或字母。")],
+            [registerAgeInput, () => validateRegisterForm(true)],
+            [registerIdCardInput, () => validateRegisterForm(true)],
+            [registerVisualTypeSelect, () => validateRegisterForm(true)],
+            [registerVisualCustomInput, () => validateRegisterForm(true)],
+            [registerPhoneInput, () => setFieldError("register-phone-error", validatePhone(registerPhoneInput.value))],
+            [registerCodeInput, () => setFieldError("register-code-error", /^\d{6}$/.test((registerCodeInput.value || "").trim()) ? "" : "请输入 6 位短信验证码。")],
+            [registerPasswordInput, () => { setFieldError("register-password-error", validatePassword(registerPasswordInput.value)); bindStrengthHints(); }],
+            [resetPhoneInput, () => setFieldError("reset-phone-error", validatePhone(resetPhoneInput.value))],
+            [resetCodeInput, () => setFieldError("reset-code-error", /^\d{6}$/.test((resetCodeInput.value || "").trim()) ? "" : "请输入 6 位短信验证码。")],
+            [resetPasswordInput, () => { setFieldError("reset-password-error", validatePassword(resetPasswordInput.value)); bindStrengthHints(); }]
+        ].forEach(([el, fn]) => {
+            if (el) el.addEventListener("input", fn);
+        });
+
+        document.querySelectorAll('input[name="register-gender"]').forEach((el) => {
+            el.addEventListener("change", () => validateRegisterForm(true));
+        });
+
+        document.body.addEventListener("click", (e) => {
+            if (!e.target.closest("#user-avatar-host")) closeAvatarMenu();
+            if (profileView.classList.contains("visible") && e.target === profileView) {
+                closeProfileView(true);
+                return;
+            }
+            if (e.target.closest("#user-avatar-host") || e.target.closest("#profile-view")) return;
+            if (e.target.closest("#topbar") || e.target.closest("#conversation-panel")) return;
+            if (e.target.closest("#mask")) return;
+            if (speaking) interruptSpeechPlayback();
+        });
+
+        updateSystemStatus();
+
+    </script>
+</body>
+</html>

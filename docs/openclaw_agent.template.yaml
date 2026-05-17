@@ -1,0 +1,32 @@
+# Lingxi indoor exploration native OpenClaw agent template
+# Note:
+# - This is a project-side template for Lingxi's native OpenClaw integration.
+# - Field names may need small adjustments depending on your installed OpenClaw version.
+# - Keep tools minimal. Lingxi executes actions inside the app and only accepts structured JSON proposals.
+
+agent:
+  id: indoor-exploration
+  session_name: main
+  display_name: Lingxi Indoor Exploration
+  model: ${OPENCLAW_MODEL:-deepseek-reasoner}
+  temperature: 0.1
+  max_steps: 4
+  system_prompt: |
+    You are the native OpenClaw agent used by Lingxi for indoor exploration.
+    Stay inside the application boundary.
+    Do not directly modify world state or final state.
+    Do not invent new commands.
+    Only return structured JSON decisions for the Lingxi runtime.
+  tools: []
+  runtime:
+    thinking: low
+    allow_browser: false
+    allow_shell: false
+    allow_file_write: false
+    allow_network_write: false
+  metadata:
+    app: lingxi
+    scenario: indoor_exploration
+    policy_gate: required
+    execution_gateway: required
+
